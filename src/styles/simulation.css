@@ -768,3 +768,385 @@
     display: none;
   }
 }
+
+/* ─── Critique fixes (2026-12-28): mobile sheet, toolbar, toasts, touch targets, dock list ─── */
+
+/* Finding 5: desktop bottom dock — show the uploaded files list beside the dropzone */
+@media (min-width: 900px) {
+  .vsplit-workspace[data-vsplit-axis="vertical"] #card-upload .upload-card-body:has(> #uploaded-files-list:not(.hidden)) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto !important;
+    column-gap: 0.65rem !important;
+    row-gap: 0.3rem !important;
+    overflow: hidden !important;
+  }
+
+  .vsplit-workspace[data-vsplit-axis="vertical"] #card-upload .upload-card-body:has(> #uploaded-files-list:not(.hidden)) > .upload-primary-row {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0 !important;
+  }
+
+  .vsplit-workspace[data-vsplit-axis="vertical"] #card-upload .upload-card-body:has(> #uploaded-files-list:not(.hidden)) > #upload-status {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .vsplit-workspace[data-vsplit-axis="vertical"] #card-upload .upload-card-body:has(> #uploaded-files-list:not(.hidden)) > #uploaded-files-list {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 0 !important;
+    height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding-right: 0.2rem;
+    align-content: start;
+  }
+
+  .vsplit-workspace[data-vsplit-axis="vertical"] #card-upload .upload-card-body:has(> #uploaded-files-list:not(.hidden)) .uploaded-file-item {
+    padding: 0.22rem 0.55rem !important;
+  }
+}
+
+/* Finding 7: disabled Export PDF must stay legible on the dark toolbar */
+.brand-export-btn:disabled,
+.vsplit-export-btn:disabled {
+  background: rgba(247, 242, 231, 0.14) !important;
+  border-color: rgba(247, 242, 231, 0.55) !important;
+  color: rgba(247, 242, 231, 0.82) !important;
+  opacity: 1 !important;
+}
+
+@media (max-width: 767px) {
+  /* Finding 1: give the mobile imposition sheet real size (container-type: size
+     collapsed it to its padding because every ancestor is height: auto). */
+  #workspace-canvas-panel.vsplit-pane--canvas {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+  }
+
+  #workspace-canvas-panel #card-zine {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto !important;
+    overflow: hidden;
+    background-color: var(--newsprint-canvas-bg);
+  }
+
+  #card-zine .snap-card-body--canvas {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 279.4 / 215.9;
+    max-height: 72dvh;
+    overflow: hidden !important;
+  }
+
+  #workspace-sidebar.vsplit-pane--controls {
+    position: relative;
+    z-index: 2;
+  }
+
+  .vsplit-controls-deck {
+    background-color: var(--newsprint-bg);
+  }
+
+  /* Finding 3: toolbar wraps into rows instead of clipping Sheet/Half off the left edge */
+  .vsplit-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow: visible;
+    height: auto;
+    row-gap: 0.3rem;
+    border-radius: 1.4rem;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .vsplit-leading-group {
+    flex: 1 1 100%;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .vsplit-split-presets {
+    justify-content: center;
+  }
+
+  .vsplit-trailing-group {
+    flex: 1 1 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+
+  /* Finding 3: toasts sit below the toolbar instead of on top of its buttons */
+  #toast-container.vsplit-toast-container {
+    position: fixed;
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 1.5rem);
+    z-index: 240;
+  }
+
+  #toast-container.vsplit-toast-container .toast {
+    width: auto;
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  /* Finding 3: mobile touch targets at least 44x44 */
+  .vsplit-bar button,
+  .vsplit-preset-chip,
+  .vsplit-detent-btn,
+  .vsplit-fold-btn,
+  .vsplit-export-btn,
+  .quick-slot-action-btn,
+  .uploaded-file-remove,
+  .smart-sheet-stepper-btn,
+  .smart-sheet-unit-btn,
+  .smart-sheet-select,
+  .smart-sheet-orientation-btn,
+  .workspace-config-toggle,
+  .fold-tab-btn,
+  .fold-modal-close-btn,
+  .fold-step-nav-btn,
+  .booklet-spread-dot,
+  .fold-3d-spread-btn,
+  .fold-3d-spread-nav-btn,
+  .card-collapse-toggle-btn,
+  .compact-browse-btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .workspace-config-toggle input[type="checkbox"],
+  .workspace-config-toggle .toggle-switch {
+    min-height: 0 !important;
+  }
+
+  #upload-zone {
+    min-height: 44px;
+  }
+
+  .uploaded-file-item {
+    min-height: 48px;
+  }
+}
+
+/* Finding 2: mobile Fold Preview modal header, tabs and step caption */
+@media (max-width: 767px) {
+  .fold-modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .fold-modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    height: calc(100dvh - 1rem);
+    max-height: none;
+  }
+
+  .fold-stage-toolbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .fold-stage-toolbar {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .fold-inspector-tabs {
+    order: 3;
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+    margin-left: 0;
+    border-radius: 1.1rem;
+    overflow: visible;
+  }
+
+  .fold-inspector-tabs .fold-modal-title {
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 0.35rem 0.75rem 0.15rem;
+  }
+
+  .fold-inspector-tabs .fold-modal-title {
+    order: -1;
+  }
+
+  .fold-stage-toolbar .fold-modal-title {
+    flex: 1 1 auto;
+  }
+
+  .fold-inspector-tabs .fold-tab-btn {
+    flex: 1 0 auto;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .fold-stage-toolbar-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 0.4rem;
+  }
+
+  .fold-viewer-body,
+  .snap-card-body--fold-viewer {
+    grid-template-rows: minmax(0, 1.1fr) auto;
+    padding: 0.5rem;
+    gap: 0.5rem;
+    overflow-y: auto;
+  }
+
+  .fold-viewer-stage {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .fold-active-step-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "diagram copy"
+      "nav nav";
+    gap: 0.5rem 0.65rem;
+  }
+
+  .fold-active-step-diagram-wrap {
+    grid-area: diagram;
+  }
+
+  .fold-active-step-copy {
+    grid-area: copy;
+    min-width: 0;
+  }
+
+  .fold-active-step-nav {
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .fold-active-step-nav .fold-step-nav-btn {
+    justify-content: center;
+  }
+
+  #fold-helper,
+  .fold-active-step-title {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+@media (max-width: 359px) {
+  .fold-active-step-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "copy"
+      "nav";
+  }
+
+  .fold-active-step-diagram-wrap {
+    display: none;
+  }
+}
+
+/* Keep the 3D stage visible on short phones: let the pane scroll instead of squashing the canvas */
+@media (max-width: 767px) {
+  #fold-pane-3d.snap-card-body--fold-viewer {
+    overflow-y: auto;
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+
+  #fold-pane-3d .fold-viewer-stage {
+    min-height: min(46dvh, 20rem);
+    height: min(46dvh, 20rem);
+  }
+
+  .fold-stage-toolbar-actions {
+    align-self: flex-end;
+  }
+}
+
+/* Mobile sheet: keep the larger guide labels from colliding inside small cells */
+@media (max-width: 767px) {
+  .page-orientation-tag {
+    padding: 0.1rem 0.22rem;
+    line-height: 1.1;
+    max-width: calc(100% - 0.4rem);
+    text-align: center;
+  }
+}
+
+/* Small mobile cells cannot fit the 12px "click to add" hint without colliding with the page badge */
+@media (max-width: 480px) {
+  .page-placeholder-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .vsplit-workspace #card-upload .upload-quick-actions .quick-slot-action-btn,
+  .vsplit-workspace .upload-quick-actions--three .quick-slot-action-btn,
+  .page-cell .page-tool-btn,
+  .page-cell .page-cell-remove-hint-inner,
+  #uploaded-files-list .uploaded-file-remove {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .page-cell .page-toolbar {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: calc(100% - 0.5rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .vsplit-workspace[data-vsplit-axis="vertical"] #card-upload .upload-quick-actions .quick-slot-action-btn,
+  .vsplit-workspace[data-vsplit-axis="vertical"] .upload-quick-actions--three .quick-slot-action-btn {
+    height: auto !important;
+    min-height: 44px !important;
+  }
+}
+
+/* Mobile: let the Artboard Editor use the screen instead of the sheet's aspect-ratio box */
+@media (max-width: 767px) {
+  #card-zine .snap-card-body--canvas:has(> #stage-sheet-view.is-single-page-editing) {
+    aspect-ratio: auto;
+    height: calc(100dvh - 2rem) !important;
+    max-height: none;
+  }
+
+  #stage-sheet-view.is-single-page-editing,
+  #stage-sheet-view.is-single-page-editing #single-page-editor {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+/* Very small cells: the slot role text collides with the page badge */
+@media (max-width: 359px) {
+  .page-placeholder-role {
+    display: none;
+  }
+}

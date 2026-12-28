@@ -701,14 +701,12 @@ export class SinglePageEditor {
       const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' || document.activeElement?.isContentEditable;
 
       if (e.key === 'Escape') {
-        if (this.editingStickerId) {
-          this.editingStickerId = null;
-          this.refresh();
-        } else if (this.toolMode === 'text') {
-          this.setToolMode('select');
-        } else {
-          this.close();
+        // Escape always closes the editor, regardless of the active tool or focus.
+        if (isTyping && document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
         }
+        this.editingStickerId = null;
+        this.close();
         return;
       }
 

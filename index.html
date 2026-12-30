@@ -523,12 +523,12 @@
     <!-- (Toast notifications mount on divider bar #toast-container) -->
 
     <!-- ── PWA Install Banner ────────────────────────────── -->
-    <zineify-install-banner
-        install-title="Install Zine-ify"
-        install-description="Use offline anytime."
-        install-cta="Install"
-        dismiss-label="Not now">
-    </zineify-install-banner>
+    <pwa-install
+      manifest-url="/manifest.webmanifest"
+      install-description="Install Zine-ify on your device for quick access, a full-screen workspace, and offline use after your first visit."
+      use-local-storage
+      styles='{"--tint-color": "#c45d3e"}'
+    ></pwa-install>
 
     <script type="module" src="/src/core/main.js"></script>
 </body>

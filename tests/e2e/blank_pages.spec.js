@@ -28,19 +28,18 @@ test.describe('Blank Page Optimization', () => {
     // The pages are in .page-content-img inside .page-cell
     // data-page-index is 0-based. So page 2 is index 1, page 3 is index 2.
 
-    const page2Img = page.locator('.page-cell[data-page-index="1"] .page-content-img');
-    const page3Img = page.locator('.page-cell[data-page-index="2"] .page-content-img');
+    // Blank cells are marked with .is-blank-page in the DOM, and StateStore shares one Flyweight blob URL for all blank slots
+    await expect(page.locator('.page-cell[data-page-index="1"]')).toHaveClass(/is-blank-page/);
+    await expect(page.locator('.page-cell[data-page-index="2"]')).toHaveClass(/is-blank-page/);
 
-    // Check that elements exist
-    await expect(page2Img).toBeAttached();
-    await expect(page3Img).toBeAttached();
+    const { src2, src3, blankUrl } = await page.evaluate(() => ({
+      src2: window.app.state.allPageImages[1],
+      src3: window.app.state.allPageImages[2],
+      blankUrl: window.app.state._blankPageUrl
+    }));
 
-    const src2 = await page2Img.getAttribute('src');
-    const src3 = await page3Img.getAttribute('src');
-
-    expect(src2).toBeTruthy();
-    expect(src3).toBeTruthy();
-
-    expect(src2).toBe(src3);
+    expect(blankUrl).toMatch(/^blob:/);
+    expect(src2).toBe(blankUrl);
+    expect(src3).toBe(blankUrl);
   });
 });

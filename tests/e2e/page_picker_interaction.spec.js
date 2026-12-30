@@ -51,7 +51,7 @@ test('page picker cancel skips oversized PDF import', async ({ page }) => {
   await expect(page.locator('#page-picker-modal')).toBeVisible({ timeout: 30000 });
   await page.locator('#page-picker-cancel').click();
 
-  await expect(page.locator(".toast-success").filter({ hasText: 'Import Cancelled' })).toBeVisible( {
+  await expect(page.locator(".toast-info").filter({ hasText: 'Import Cancelled' })).toBeVisible( {
     timeout: 30000
   });
   await expect(page.locator('#page-picker-modal')).toBeHidden();

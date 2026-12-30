@@ -184,7 +184,7 @@ test.describe('DragAndDropHandler', () => {
     expect(preventDefaultCalled).toBe(true);
     expect(emitCalls.length).toBe(1);
     expect(emitCalls[0].event).toBe('filesDropped');
-    expect(emitCalls[0].data).toEqual([{ name: 'external.pdf' }]);
+    expect(emitCalls[0].data).toEqual({ files: [{ name: 'external.pdf' }], targetSlotIndex: null });
   });
 
   test('initSortable returns early if no gridEl provided', () => {
@@ -203,7 +203,7 @@ test.describe('DragAndDropHandler', () => {
     expect(handler._sortables.length).toBe(1);
     expect(handler._sortables[0]).toBe(s);
 
-    expect(s.options.animation).toBe(160);
+    expect(s.options.animation).toBe(220);
 
     // Test onStart
     const item = document.createElement('div');

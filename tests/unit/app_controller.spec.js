@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { createRequire } from 'module';
+import DOMPurify from 'dompurify';
 const require = createRequire(import.meta.url);
 
 test.describe('AppController', () => {
@@ -20,6 +21,8 @@ test.describe('AppController', () => {
     global.localStorage = dom.window.localStorage;
     global.window.matchMedia = () => ({ matches: false, addEventListener: () => {} });
     global.requestAnimationFrame = (cb) => setTimeout(cb, 0);
+    const purify = DOMPurify(dom.window);
+    DOMPurify.sanitize = purify.sanitize;
 
     const { PDFProcessor } = await import('../../src/services/PDFProcessor.js');
     const { AppController } = await import('../../src/core/AppController.js');
@@ -953,6 +956,7 @@ test.describe('AppController', () => {
       controller.state.getFilledPageCount = () => 1;
       controller.state.isMiniZineLayout = () => true;
       controller.ensureBlankPageUrl = async () => "data:image/png;base64,fake";
+      controller.ensurePlaceholderPageUrl = async (n) => `data:image/png;base64,fake-${n}`;
       controller.ensureBookletPreview = () => {};
       controller.ui.toggle3DModal = () => {};
 
@@ -988,6 +992,7 @@ test.describe('AppController', () => {
       controller.state.getFilledPageCount = () => 1;
       controller.state.isMiniZineLayout = () => true;
       controller.ensureBlankPageUrl = async () => "data:image/png;base64,fake";
+      controller.ensurePlaceholderPageUrl = async (n) => `data:image/png;base64,fake-${n}`;
       controller.ensureBookletPreview = () => {};
       controller.ui.toggle3DModal = () => {};
 
@@ -1178,6 +1183,7 @@ test.describe('AppController', () => {
       controller.state.getFilledPageCount = () => 1;
       controller.state.isMiniZineLayout = () => true;
       controller.ensureBlankPageUrl = async () => "data:image/png;base64,fake";
+      controller.ensurePlaceholderPageUrl = async (n) => `data:image/png;base64,fake-${n}`;
       controller.ensureBookletPreview = () => {};
 
       let modalToggled = null;

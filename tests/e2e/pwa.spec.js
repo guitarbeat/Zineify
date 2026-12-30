@@ -18,6 +18,19 @@ test.describe('PWA install setup', () => {
     expect(manifest.icons?.length).toBeGreaterThan(0);
 
     await expect(page.locator('pwa-install')).toHaveCount(1);
-    await expect(page.locator('#pwa-install-trigger')).toHaveCount(1);
+    await expect(page.locator('zineify-install-banner')).toHaveCount(0);
+
+    const install = await page.evaluate(() => {
+      const el = document.querySelector('pwa-install');
+      const ctor = customElements.get('pwa-install');
+      return {
+        defined: typeof ctor === 'function',
+        isRegisteredInstance: !!ctor && el instanceof ctor,
+        manifestUrl: el?.getAttribute('manifest-url') || null
+      };
+    });
+    expect(install.defined).toBe(true);
+    expect(install.isRegisteredInstance).toBe(true);
+    expect(install.manifestUrl).toBe('/manifest.webmanifest');
   });
 });

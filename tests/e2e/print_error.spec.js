@@ -28,9 +28,10 @@ test('handlePrint error handling displays toast error', async ({ page }) => {
     };
   });
 
-  // 3. Trigger print
-  const printBtn = page.locator('#printBtn');
-  await printBtn.click();
+  // 3. Trigger print via Print Preview modal
+  await page.locator('#print-btn').click();
+  await expect(page.locator('#print-preview-modal')).toBeVisible({ timeout: 5000 });
+  await page.locator('#print-preview-confirm-print').click();
 
   // 4. Check for toast error
   const toast = page.locator('.toast.toast-error');

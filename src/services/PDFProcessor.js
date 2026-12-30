@@ -90,10 +90,7 @@ export class PDFProcessor extends MediaProcessor {
         URL.revokeObjectURL(this.fileUrl);
         this.fileUrl = null;
       }
-      if (this.pdf) {
-        this.pdf.destroy();
-        this.pdf = null;
-      }
+      this.destroyLoadedPdf();
 
       if (file.size > MAX_UPLOAD_FILE_SIZE) {
         throw new Error(`File too large (${formatFileSize(file.size)}). Maximum size is ${formatFileSize(MAX_UPLOAD_FILE_SIZE)}`);
@@ -320,6 +317,20 @@ export class PDFProcessor extends MediaProcessor {
     }
   }
 
+
+  destroyLoadedPdf() {
+    if (!this.pdf) {return;}
+    const loadingTask = this.pdf.loadingTask;
+    if (loadingTask && typeof loadingTask.destroy === 'function') {
+      Promise.resolve(loadingTask.destroy()).catch(() => {});
+    } else if (typeof this.pdf.destroy === 'function') {
+      this.pdf.destroy();
+    } else if (typeof this.pdf.cleanup === 'function') {
+      this.pdf.cleanup();
+    }
+    this.pdf = null;
+  }
+
   async cleanupFailedLoad() {
     try {
       await this.loadingTask?.destroy();
@@ -328,10 +339,7 @@ export class PDFProcessor extends MediaProcessor {
     }
     this.loadingTask = null;
 
-    if (this.pdf) {
-      this.pdf.destroy();
-      this.pdf = null;
-    }
+    this.destroyLoadedPdf();
 
     if (this.fileUrl) {
       URL.revokeObjectURL(this.fileUrl);
@@ -372,10 +380,7 @@ export class PDFProcessor extends MediaProcessor {
   cleanup() {
     this.loadingTask?.destroy().catch(() => {});
     this.loadingTask = null;
-    if (this.pdf) {
-      this.pdf.destroy();
-      this.pdf = null;
-    }
+    this.destroyLoadedPdf();
     if (this.fileUrl) {
       URL.revokeObjectURL(this.fileUrl);
       this.fileUrl = null;

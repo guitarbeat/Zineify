@@ -175,68 +175,62 @@ test.describe('initGridStack', () => {
     await page.goto('/');
   });
 
-  test('initializes GridStack and exports window global helper functions when .grid-stack element exists', async ({ page }) => {
+  test('exports window global helper functions and initializes vsplit layout', async ({ page }) => {
     const result = await page.evaluate(() => {
       const gridEl = document.querySelector('.grid-stack');
       return {
-        hasGridstackInstance: !!(gridEl && gridEl.gridstack),
+        hasGridEl: !!gridEl,
         hasResetHelper: typeof window.__resetPanelLayout === 'function',
-        hasResizeHelper: typeof window.__resizePanels === 'function',
+        hasSetVSplitAxis: typeof window.__setVSplitAxis === 'function',
+        hasSetVSplitFraction: typeof window.__setVSplitFraction === 'function',
         hasOverlapsHelper: typeof window.__layoutHasOverlaps === 'function',
         hasInitHelper: typeof window.__initGridStack === 'function'
       };
     });
 
-    expect(result.hasGridstackInstance).toBe(true);
+    expect(result.hasGridEl).toBe(true);
     expect(result.hasResetHelper).toBe(true);
-    expect(result.hasResizeHelper).toBe(true);
+    expect(result.hasSetVSplitAxis).toBe(true);
+    expect(result.hasSetVSplitFraction).toBe(true);
     expect(result.hasOverlapsHelper).toBe(true);
     expect(result.hasInitHelper).toBe(true);
   });
 
-  test('returns early without errors or global exports when .grid-stack element is missing', async ({ page }) => {
+  test('returns early without errors when .grid-stack element is missing while keeping global helpers', async ({ page }) => {
     const result = await page.evaluate(() => {
-      delete window.__resetPanelLayout;
-      delete window.__resizePanels;
-      delete window.__layoutHasOverlaps;
-
       const gridEl = document.querySelector('.grid-stack');
       if (gridEl) {
         gridEl.remove();
       }
 
-      if (typeof window.__initGridStack === 'function') {
-        window.__initGridStack();
-      }
+      const returned = typeof window.__initGridStack === 'function' ? window.__initGridStack() : 'missing';
 
       return {
+        returnedUndefined: returned === undefined,
         hasReset: typeof window.__resetPanelLayout === 'function',
-        hasResize: typeof window.__resizePanels === 'function',
         hasOverlaps: typeof window.__layoutHasOverlaps === 'function'
       };
     });
 
-    expect(result.hasReset).toBe(false);
-    expect(result.hasResize).toBe(false);
-    expect(result.hasOverlaps).toBe(false);
+    expect(result.returnedUndefined).toBe(true);
+    expect(result.hasReset).toBe(true);
+    expect(result.hasOverlaps).toBe(true);
   });
 
-  test('saves layout to localStorage when grid change, dragstop, or resizestop events occur', async ({ page }) => {
+  test('saves vsplit layout state to localStorage when split settings change', async ({ page }) => {
     const result = await page.evaluate(() => {
       localStorage.clear();
-      const gridEl = document.querySelector('.grid-stack');
-      if (gridEl && gridEl.gridstack) {
-        // Trigger grid events that trigger saveLayout
-        gridEl.gridstack._triggerEvent('change', {});
-        gridEl.gridstack._triggerEvent('dragstop', {});
-        gridEl.gridstack._triggerEvent('resizestop', {});
+      const hasSetter = typeof window.__setVSplitFraction === 'function';
+      if (hasSetter) {
+        window.__setVSplitFraction(0.55);
       }
-      const desktop = localStorage.getItem('zine-grid-v8');
-      const mobile = localStorage.getItem('zine-grid-mobile-v8');
-      return desktop !== null || mobile !== null;
+      const raw = localStorage.getItem('zine-vsplit-state-v2');
+      return { hasSetter, stored: raw ? JSON.parse(raw) : null };
     });
 
-    expect(result).toBe(true);
+    expect(result.hasSetter).toBe(true);
+    expect(result.stored).not.toBeNull();
+    expect(result.stored.fraction).toBeCloseTo(0.55, 2);
   });
 
   test('updates mobile layout interaction mode on window resize or media query match', async ({ page }) => {
@@ -257,53 +251,47 @@ test.describe('initGridStack', () => {
     expect(typeof isMobileClassToggled.isMobileAfter).toBe('boolean');
   });
 
-  test('restores saved layout from localStorage and merges missing defaults during initialization', async ({ page }) => {
+  test('restores saved vsplit state from localStorage during initialization', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('zine-vsplit-state-v2', JSON.stringify({ axis: 'horizontal', fraction: 0.48, activeTab: 'settings' }));
+    });
+    await page.reload();
+
     const result = await page.evaluate(() => {
-      const customLayout = [
-        { id: 'brand', x: 2, y: 2, w: 5, h: 4 }
-      ];
-      localStorage.setItem('zine-grid-v8', JSON.stringify(customLayout));
-      if (typeof window.__initGridStack === 'function') {
-        window.__initGridStack();
-      }
-      const saved = JSON.parse(localStorage.getItem('zine-grid-v8'));
-      const brandNode = saved.find(item => item.id === 'brand');
+      const workspace = document.getElementById('vsplit-workspace');
       return {
-        totalItems: saved.length,
-        brandX: brandNode ? brandNode.x : null,
-        brandY: brandNode ? brandNode.y : null
+        axis: workspace?.getAttribute('data-vsplit-axis') || null,
+        fraction: Number(workspace?.style.getPropertyValue('--vsplit-fraction')),
+        activeTab: document.querySelector('.vsplit-control-pane.is-active')?.dataset?.tab || null
       };
     });
 
-    expect(result.totalItems).toBe(8); // merged with missing defaults (including display)
-    expect(result.brandX).toBe(2);
-    expect(result.brandY).toBe(2);
+    expect(result.axis).toBe('horizontal');
+    expect(result.fraction).toBeCloseTo(0.48, 2);
   });
 
-  test('handles invalid JSON in localStorage by resetting to default layout', async ({ page }) => {
+  test('handles invalid JSON in localStorage safely during initialization', async ({ page }) => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    await page.addInitScript(() => {
+      localStorage.setItem('zine-vsplit-state-v2', 'invalid-json-{');
+      localStorage.setItem('zine-grid-fit-v10', 'invalid-json-{');
+      localStorage.setItem('zine-grid-mobile-fit-v10', 'invalid-json-{');
+    });
+    await page.reload();
+
     const result = await page.evaluate(() => {
-      localStorage.setItem('zine-grid-v8', 'invalid-json-{');
-      localStorage.setItem('zine-grid-mobile-v8', 'invalid-json-{');
-      if (typeof window.__initGridStack === 'function') {
-        window.__initGridStack();
-      }
-      const desktopStored = localStorage.getItem('zine-grid-v8');
-      const mobileStored = localStorage.getItem('zine-grid-mobile-v8');
-
-      let desktopParsed = null;
-      let mobileParsed = null;
-      try { desktopParsed = JSON.parse(desktopStored); } catch {}
-      try { mobileParsed = JSON.parse(mobileStored); } catch {}
-
+      const workspace = document.getElementById('vsplit-workspace');
       return {
-        desktopRaw: desktopStored,
-        mobileRaw: mobileStored,
-        isDesktopArray: Array.isArray(desktopParsed),
-        isMobileArray: Array.isArray(mobileParsed)
+        fraction: Number(workspace?.style.getPropertyValue('--vsplit-fraction')),
+        axis: workspace?.getAttribute('data-vsplit-axis') || null,
+        hasReset: typeof window.__resetPanelLayout === 'function'
       };
     });
 
-    expect(result.desktopRaw).not.toBe('invalid-json-{');
-    expect(result.isDesktopArray || result.isMobileArray).toBe(true);
+    expect(pageErrors).toEqual([]);
+    expect(result.hasReset).toBe(true);
+    expect(result.axis).toBe('vertical');
+    expect(result.fraction).toBeCloseTo(0.76, 2);
   });
 });

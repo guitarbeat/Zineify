@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@khmyznikov/pwa-install": "^0.6.3",
-    "clsx": "^2.1.1",
     "dompurify": "3.4.15",
     "gridstack": "^12.6.0",
     "html2canvas": "^1.4.1",
@@ -26,7 +25,6 @@
     "mitt": "^3.0.1",
     "pdfjs-dist": "^6.3.289",
     "sortablejs": "^1.15.7",
-    "tailwind-merge": "^3.6.0",
     "three": "^0.184.0"
   },
   "devDependencies": {

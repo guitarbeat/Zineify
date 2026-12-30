@@ -830,13 +830,6 @@ export class SinglePageEditor {
     this.toolHintEl?.classList.toggle('hidden', this.toolMode !== 'text');
   }
 
-  updateStateData(stateData) {
-    this.stateData = stateData;
-    if (this.isOpen) {
-      this.refresh();
-    }
-  }
-
   refresh() {
     if (!this.isOpen) { return; }
     this._syncStateDataFromStore();

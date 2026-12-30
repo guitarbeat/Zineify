@@ -44,7 +44,6 @@ body {
   outline: none;
 }
 
-
 #zine-sheets-container {
   display: flex;
   flex-direction: column;
@@ -93,10 +92,6 @@ body {
   transform: translateY(-2px) rotate(-3deg);
 }
 
-.muted-copy {
-  color: var(--muted-ink);
-}
-
 .icon-compact {
   font-size: 15px;
 }
@@ -107,10 +102,6 @@ body {
 
 .progress-icon {
   animation: progress-pulse 1.25s ease-in-out infinite;
-}
-
-.is-hidden {
-  display: none !important;
 }
 
 @keyframes progress-pulse {

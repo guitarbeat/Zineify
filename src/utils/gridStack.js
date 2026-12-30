@@ -30,14 +30,6 @@ export const MOBILE_DEFAULT_LAYOUT = [
   { id: 'canvas', x: 0, y: 12, w: 12, h: 8 }
 ];
 
-export const VSPLIT_DETENTS = [
-  { id: 'max', fraction: 0.92, label: 'Min' },
-  { id: 'studio', fraction: 0.76, label: 'Sheet' },
-  { id: 'half', fraction: 0.50, label: 'Half' },
-  { id: 'controls', fraction: 0.35, label: 'Controls' },
-  { id: 'min-canvas', fraction: 0.08, label: 'Min' }
-];
-
 const vsplitState = {
   axis: 'vertical', // 'vertical' (Top Sheet / Bottom Controls) | 'horizontal' (Left Controls / Right Sheet)
   fraction: 0.76,
@@ -697,10 +689,6 @@ export function syncFoldPreviewGrid(_show) {
 
 export function toggleCardDetent(cardId) {
   toggleCardCollapse(cardId);
-}
-
-export function setStudioSectionCollapsed(sectionId, _collapsed) {
-  toggleCardCollapse(sectionId);
 }
 
 export function initGridStack() {

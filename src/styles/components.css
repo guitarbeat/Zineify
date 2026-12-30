@@ -57,13 +57,6 @@
   white-space: nowrap;
 }
 
-.upload-copy,
-.upload-limit {
-  color: var(--muted-ink);
-  font-size: 0.66rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .browse-files-btn {
   display: inline-flex;
   align-items: center;
@@ -128,77 +121,8 @@
   border-color: var(--accent-dark);
 }
 
-.quick-slot-action-btn--accent {
-  border-color: var(--primary-vibrant);
-  background: var(--primary-glow);
-  color: var(--primary-vibrant);
-  font-weight: 700;
-}
-
-.quick-slot-action-btn--accent:hover {
-  background: var(--primary-vibrant);
-  border-color: var(--primary-vibrant);
-  color: #ffffff;
-}
-
-.upload-action-row {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  width: 100%;
-}
-
-.upload-fill-btn {
-  flex: 1 1 0%;
-  min-width: 0;
-}
-
-.upload-export-btn {
-  flex: 1.25 1 0%;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-height: 1.72rem;
-  padding: 0.18rem 0.5rem;
-  border-radius: var(--radius-button);
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .upload-export-btn .icon-compact {
   font-size: 14px;
-}
-
-.smart-sheet-format-presets {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.28rem;
-  width: 100%;
-}
-
-.smart-sheet-format-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.08rem;
-  min-height: 2.15rem;
-  padding: 0.22rem 0.25rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-button);
-  background: var(--surface-muted);
-  color: var(--accent-dark);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.smart-sheet-format-btn:hover {
-  border-color: var(--accent-dark);
-  background: var(--surface-strong);
 }
 
 .smart-sheet-format-btn.is-active {
@@ -206,57 +130,9 @@
   background: var(--primary-glow);
 }
 
-.smart-sheet-format-name {
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-.smart-sheet-format-sub {
-  font-family: var(--font-sans);
-  font-size: 0.6rem;
-  font-weight: 600;
-  color: var(--muted-ink);
-  line-height: 1;
-}
-
 .smart-sheet-format-btn.is-active .smart-sheet-format-name,
 .smart-sheet-format-btn.is-active .smart-sheet-format-sub {
   color: var(--primary-vibrant);
-}
-
-.smart-sheet-custom-grid-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem;
-  padding: 0.25rem 0.45rem;
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius-button);
-  background: var(--surface-muted);
-}
-
-.smart-sheet-grid-stepper {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22rem;
-}
-
-.smart-sheet-grid-val {
-  min-width: 1.2rem;
-  text-align: center;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--accent-dark);
-}
-
-.smart-sheet-grid-total-chip {
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--primary-vibrant);
-  white-space: nowrap;
 }
 
 .upload-status,
@@ -265,10 +141,7 @@
   @apply base-chip;
 }
 
-.workspace-config-stack { display: grid; gap: 0.65rem; }
-.workspace-config-bar { @apply base-panel; }
 #uploaded-files-list { display: grid; gap: 0.45rem; }
-.rail-config-grid { gap: 0.65rem; }
 
 .uploaded-file-item {
   display: flex;
@@ -315,18 +188,6 @@
   transform: rotate(90deg);
 }
 
-.workspace-config-summary {
-  color: var(--muted-ink);
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-
-.workspace-config-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 0.65rem;
-}
-
 .workspace-config-field {
   display: grid;
   gap: 0.3rem;
@@ -336,106 +197,8 @@
   grid-column: 1 / -1;
 }
 
-.workspace-config-label-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.7rem;
-}
-
-.workspace-config-label {
-  font-size: 0.78rem;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  font-weight: 600;
-  color: var(--muted-ink);
-}
-
-.workspace-config-input {
-  width: 100%;
-  min-height: 2.25rem;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.84rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-dark);
-  background: var(--surface-muted);
-  border-radius: var(--radius-button);
-  border: 1px solid var(--border-color);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-  box-shadow: none;
-}
-
-.workspace-config-input:focus {
-  outline: none;
-  border-color: var(--primary-vibrant);
-  background: var(--surface-bg);
-}
-
-/* Custom select — remove native arrow, add chevron */
-select.workspace-config-input {
-  appearance: none;
-  -webkit-appearance: none;
-  padding-right: 2.1rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%2371717a' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.7rem center;
-  cursor: pointer;
-}
-
-[data-theme="dark"] select.workspace-config-input {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23a1a1aa' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-/* Number inputs — hide spinners */
-input[type="number"].workspace-config-input {
-  -moz-appearance: textfield;
-}
-input[type="number"].workspace-config-input::-webkit-inner-spin-button,
-input[type="number"].workspace-config-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.workspace-config-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.workspace-config-times {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted-ink);
-}
-
-.workspace-config-number { text-align: center; font-variant-numeric: tabular-nums; }
-
-.workspace-config-hint {
-  font-size: 0.74rem;
-  color: var(--muted-ink);
-  line-height: 1.35;
-}
-
 .workspace-config-hint.workspace-config-field-wide {
   margin-top: -0.1rem;
-}
-
-.workspace-config-divider {
-  margin: 0.4rem 0;
-  border: none;
-  border-top: 1px solid var(--border-color);
-}
-
-.workspace-config-group-label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  color: var(--muted-ink);
-  margin: 0;
-  padding: 0 0 0.3rem 0;
 }
 
 /* Orientation segmented control */
@@ -535,34 +298,6 @@ input[type="number"].workspace-config-input::-webkit-outer-spin-button {
   color: var(--primary-vibrant);
 }
 
-.stepper-input {
-  flex: 1;
-  min-width: 0;
-  text-align: center;
-  border: none;
-  border-left: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
-  background: transparent;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent-dark);
-  padding: 0;
-  min-height: 2.25rem;
-  -moz-appearance: textfield;
-}
-
-.stepper-input::-webkit-inner-spin-button,
-.stepper-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.stepper-input:focus {
-  outline: none;
-  background: var(--primary-glow);
-}
-
-
 .workspace-config-toggle {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -570,8 +305,6 @@ input[type="number"].workspace-config-input::-webkit-outer-spin-button {
   padding: 0.15rem 0.25rem;
   cursor: pointer;
 }
-
-.workspace-config-toggle-copy-wrap { display: grid; gap: 0.15rem; }
 
 .workspace-config-toggle-copy {
   font-size: 0.76rem;
@@ -618,21 +351,6 @@ input[type="number"].workspace-config-input::-webkit-outer-spin-button {
 }
 
 .workspace-config-toggle:focus-within { outline: none; }
-
-.workspace-overflow-panel { display: grid; gap: 0.9rem; }
-.workspace-overflow-chip { @apply base-chip; }
-
-.upload-status--success {
-  background: rgba(22, 163, 74, 0.1);
-  color: #16a34a;
-  border-color: rgba(22, 163, 74, 0.2);
-}
-
-.upload-status--error {
-  background: rgba(220, 38, 38, 0.1);
-  color: #dc2626;
-  border-color: rgba(220, 38, 38, 0.2);
-}
 
 select, input {
   border: 1px solid var(--border-color) !important;
@@ -1132,9 +850,9 @@ select:focus, input:focus {
   .toast { width: 100%; padding: 0.85rem 1rem; }
   .page-picker-panel { max-height: calc(100dvh - 1rem); }
 
-  .page-picker-toolbar,
-  .page-picker-footer { position: sticky; z-index: 2; }
-  .page-picker-toolbar { top: 0; }
+  
+  .page-picker-footer  { position: sticky; z-index: 2; }
+
   .page-picker-footer { bottom: 0; }
 
   .page-picker-presets { gap: 0.45rem; }
@@ -1166,8 +884,7 @@ select:focus, input:focus {
 
 @media (max-width: 359px) {
   .workspace-config-field { gap: 0.3rem; }
-  .workspace-config-label { font-size: 0.6rem; }
-  .workspace-config-input { min-height: 2rem; padding: 0.4rem 0.55rem; font-size: 0.84rem; }
+
   .page-picker-grid { grid-template-columns: 1fr; padding: 0.65rem; }
   .page-picker-footer-actions { grid-template-columns: 1fr; }
 }
@@ -1372,42 +1089,6 @@ select.is-valid:focus {
   opacity: 0.85;
 }
 
-/* Validation summary for form-level errors */
-.form-validation-summary {
-  padding: 0.75rem 1rem;
-  margin-bottom: 1rem;
-  background: rgba(220, 38, 38, 0.06);
-  border: 1px solid rgba(220, 38, 38, 0.2);
-  border-radius: var(--radius-button);
-}
-
-.form-validation-summary-title {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #dc2626;
-  margin-bottom: 0.35rem;
-}
-
-.form-validation-summary-list {
-  margin: 0;
-  padding-left: 1.2rem;
-  font-size: 0.75rem;
-  color: var(--accent-dark);
-}
-
-.form-validation-summary-list li {
-  margin-bottom: 0.2rem;
-}
-
-[data-theme="dark"] .form-validation-summary {
-  background: rgba(239, 68, 68, 0.1);
-  border-color: rgba(239, 68, 68, 0.25);
-}
-
-[data-theme="dark"] .form-validation-summary-title {
-  color: #fca5a5;
-}
-
 /* ── Accessible Components ─────────────────────────── */
 
 /* Screen reader only utility */
@@ -1465,36 +1146,12 @@ select.is-valid:focus {
   gap: 0.35rem;
 }
 
-.smart-sheet-section {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.smart-sheet-header,
-.workspace-config-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.smart-sheet-label,
-.workspace-config-label {
+.smart-sheet-label {
   color: var(--muted-ink);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: none;
-}
-
-.smart-sheet-status {
-  font-size: 0.76rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--primary-vibrant);
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
 }
 
 .smart-sheet-status.is-warning {
@@ -1579,183 +1236,17 @@ select.is-valid:focus {
   color: var(--muted-ink);
 }
 
-/* Presets */
-.smart-sheet-presets {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-
-.smart-sheet-presets .smart-sheet-header {
-  grid-column: 1 / -1;
-}
-
-.smart-sheet-hint {
-  font-size: 0.74rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted-ink);
-}
-
-.smart-sheet-preset {
-  min-width: 0;
-  text-align: left;
-}
-
-.smart-sheet-preset span,
-.smart-sheet-preset small {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-.smart-sheet-preset small {
-  color: var(--muted-ink);
-  font-size: 0.68rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.smart-sheet-custom-grid {
-  padding: 0.45rem 0;
-}
-
-.smart-sheet-custom-grid summary {
-  cursor: pointer;
-}
-
-.smart-sheet-grid-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-  margin-top: 0.45rem;
-}
-
-.smart-sheet-grid-fields label {
-  display: grid;
-  gap: 0.25rem;
-  font-size: 0.72rem;
-  color: var(--muted-ink);
-}
-
-.smart-sheet-grid-fields input {
-  width: 100%;
-  min-width: 0;
-  padding: 0.35rem 0.45rem;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-button);
-  background: var(--surface-bg);
-  color: var(--accent-dark);
-}
-
-.smart-sheet-preset {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.5rem 0.65rem;
-  background: var(--surface-muted);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-button);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.smart-sheet-preset:hover {
-  border-color: var(--primary-vibrant);
-  background: var(--primary-glow);
-}
-
 .smart-sheet-preset.is-active {
   border-color: var(--primary-vibrant);
   background: var(--primary-glow);
 }
 
-.smart-sheet-preset-visual {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.smart-sheet-preset-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.smart-sheet-preset-row {
-  display: flex;
-  gap: 1px;
-}
-
-.smart-sheet-preset-cell {
-  width: 5px;
-  height: 5px;
-  background: var(--muted-ink);
-  border-radius: 1px;
-  opacity: 0.5;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
-}
-
-.smart-sheet-preset:hover .smart-sheet-preset-cell,
-.smart-sheet-preset.is-active .smart-sheet-preset-cell {
+.smart-sheet-preset.is-active .smart-sheet-preset-cell  {
   background: var(--primary-vibrant);
   opacity: 1;
 }
 
-.smart-sheet-preset-name {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--accent-dark);
-}
-
-.smart-sheet-preset-size {
-  font-size: 0.66rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted-ink);
-}
-
-.smart-sheet-preset-badge {
-  position: absolute;
-  top: -0.25rem;
-  right: -0.25rem;
-  font-size: 0.62rem;
-  font-weight: 600;
-  padding: 0.1rem 0.35rem;
-  background: var(--primary-vibrant);
-  color: #ffffff;
-  border-radius: 4px;
-}
-
-/* Visual Grid Selector */
-.smart-sheet-visual {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 0.75rem;
-  background: var(--surface-muted);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-button);
-}
-
-.smart-sheet-grid-row {
-  display: flex;
-  gap: 3px;
-}
-
-.smart-sheet-grid-cell {
-  width: 20px;
-  height: 20px;
-  background: var(--surface-bg);
-  border: 1px solid var(--border-faint);
-  border-radius: 3px;
-  cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
-  padding: 0;
-}
-
-.smart-sheet-grid-cell:hover,
-.smart-sheet-grid-cell.is-hovered {
+.smart-sheet-grid-cell.is-hovered  {
   background: var(--primary-glow);
   border-color: var(--primary-vibrant);
 }
@@ -1767,23 +1258,6 @@ select.is-valid:focus {
 
 .smart-sheet-grid-cell.is-selected:hover {
   background: var(--primary-deep);
-}
-
-/* Manual steppers */
-.smart-sheet-manual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.5rem;
-  background: var(--surface-muted);
-  border-radius: var(--radius-button);
-}
-
-.smart-sheet-stepper-group {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
 }
 
 .smart-sheet-stepper-btn {
@@ -1814,29 +1288,6 @@ select.is-valid:focus {
 .smart-sheet-stepper-btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-
-.smart-sheet-stepper-value {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 48px;
-  padding: 0.15rem 0.5rem;
-}
-
-.smart-sheet-value {
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent-dark);
-  line-height: 1;
-}
-
-.smart-sheet-value-label {
-  font-size: 0.68rem;
-  text-transform: none;
-  letter-spacing: -0.01em;
-  color: var(--muted-ink);
 }
 
 .smart-sheet-times {
@@ -1897,45 +1348,6 @@ select.is-valid:focus {
   font-size: 13px;
 }
 
-/* Orientation buttons */
-.smart-sheet-orientation {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.smart-sheet-orientation-seg {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.35rem;
-  width: 100%;
-}
-
-.smart-sheet-orientation-btn {
-  flex: 1;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-height: 1.85rem;
-  padding: 0.22rem 0.4rem;
-  background: var(--surface-muted);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-button);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--accent-dark);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.smart-sheet-orientation-btn:hover {
-  border-color: var(--accent-dark);
-  background: var(--surface-strong);
-}
-
 .smart-sheet-orientation-btn.is-active {
   border-color: var(--primary-vibrant);
   background: var(--primary-glow);
@@ -1976,11 +1388,6 @@ select.is-valid:focus {
   justify-content: space-between;
   gap: 0.4rem;
   width: 100%;
-}
-
-.smart-sheet-margin-control {
-  display: grid;
-  gap: 0.15rem;
 }
 
 .smart-sheet-margin-stepper {
@@ -2050,113 +1457,13 @@ select.is-valid:focus {
   width: 100%;
 }
 
-.smart-sheet-section {
-  min-width: 0;
-  gap: 0.2rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid var(--border-faint);
-}
-
-.smart-sheet-section:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.smart-sheet-header {
-  align-items: center;
-}
-
-.smart-sheet-preset-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.55rem;
-}
-
-/* Warning message */
-.smart-sheet-warning {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.65rem;
-  background: rgba(217, 119, 6, 0.08);
-  border: 1px solid rgba(217, 119, 6, 0.2);
-  border-radius: var(--radius-button);
-  font-size: 0.74rem;
-  color: #b45309;
-}
-
-[data-theme="dark"] .smart-sheet-warning {
-  background: rgba(251, 191, 36, 0.08);
-  border-color: rgba(251, 191, 36, 0.2);
-  color: #fbbf24;
-}
-
 .smart-sheet-warning .material-symbols-outlined {
   font-size: 16px;
   flex-shrink: 0;
 }
 
-/* Disclosure button (progressive disclosure) */
-.smart-sheet-disclosure {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  width: 100%;
-  padding: 0.3rem 0.4rem;
-  background: none;
-  border: none;
-  border-radius: var(--radius-button);
-  cursor: pointer;
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--muted-ink);
-  transition: color 0.15s ease, background-color 0.15s ease;
-  text-align: left;
-  list-style: none;
-}
-
-.smart-sheet-disclosure:hover {
-  color: var(--accent-dark);
-  background: var(--surface-muted);
-}
-
-.smart-sheet-disclosure-icon {
-  font-size: 16px;
-  transition: transform 0.2s ease;
-  flex-shrink: 0;
-}
-
 .smart-sheet-disclosure-icon.is-open {
   transform: rotate(180deg);
-}
-
-details.display-disclosure summary.smart-sheet-disclosure {
-  list-style: none;
-}
-
-details.display-disclosure summary.smart-sheet-disclosure::-webkit-details-marker {
-  display: none;
-}
-
-details.display-disclosure[open] .smart-sheet-disclosure-icon {
-  transform: rotate(180deg);
-}
-
-.display-disclosure-body {
-  display: grid;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-}
-
-.smart-sheet-custom-badge {
-  margin-left: auto;
-  font-size: 0.74rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  padding: 0;
-  background: transparent;
-  color: var(--primary-vibrant);
-  border-radius: 0;
 }
 
 .smart-sheet-margin-inline {
@@ -2168,52 +1475,12 @@ details.display-disclosure[open] .smart-sheet-disclosure-icon {
 
 /* Responsive */
 @media (max-width: 767px) {
-  .smart-sheet-grid-cell {
-    width: 16px;
-    height: 16px;
-  }
-
-  .smart-sheet-preset-list {
-    grid-template-columns: 1fr;
-  }
-
-  .smart-sheet-preset {
-    min-height: 3.5rem;
-    padding: 0.65rem 0.7rem;
-  }
-
-  .smart-sheet-preset span {
-    font-size: 0.82rem;
-  }
-
-  .smart-sheet-orientation-seg {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .smart-sheet-stepper-btn {
     width: 32px;
     height: 32px;
   }
 }
-
-@media (max-width: 359px) {
-  .smart-sheet-preset-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 359px) {
-  .smart-sheet-grid-cell {
-    width: 12px;
-    height: 12px;
-  }
-
-  .smart-sheet-presets {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 /* Hidden iframe used for background printing */
 .print-frame {
   position: fixed;

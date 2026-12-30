@@ -48,8 +48,3 @@ export function getFontCssFamily(fontId) {
   }
   return '"Plus Jakarta Sans", sans-serif';
 }
-
-export function getFontCategory(fontId) {
-  const item = FONT_LIBRARY.find((f) => f.id === fontId);
-  return item ? item.category : 'standard';
-}

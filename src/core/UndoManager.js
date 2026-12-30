@@ -68,8 +68,6 @@ export class UndoManager {
   }
 
   get size() { return this._stack.length; }
-  get undoSize() { return this._stack.length; }
-  get redoSize() { return this._redoStack.length; }
   get isEmpty() { return this._stack.length === 0; }
   get canUndo() { return this._stack.length > 0; }
   get canRedo() { return this._redoStack.length > 0; }

@@ -3,7 +3,6 @@ import { createIcons, FolderOpen, Upload } from 'lucide';
 import {
   GRID_DIMENSION_MAX,
   GRID_DIMENSION_MIN,
-  PAPER_SIZES,
   ZINE_TEMPLATES,
   resolvePaperSize
 } from '../../utils/config.js';
@@ -552,24 +551,6 @@ export class UIManager {
       sheet.setAttribute('data-guide-crop', String(this.guideToggles.cropMarks !== false));
       sheet.setAttribute('data-guide-bleed', String(Boolean(this.guideToggles.bleed)));
     });
-  }
-
-  renderPaperSizeOptions() {
-    if (!this.elements.paperSizeSelect) {
-      return;
-    }
-
-    this.elements.paperSizeSelect.textContent = '';
-    Object.entries(PAPER_SIZES).forEach(([key, paper]) => {
-      const option = document.createElement('option');
-      option.value = key;
-      option.textContent = paper.label;
-      this.elements.paperSizeSelect.appendChild(option);
-    });
-  }
-
-  bindAppController(controller) {
-    this.controller = controller;
   }
 
   syncPaperSettings({ paperSize, orientation, paperColor } = {}) {

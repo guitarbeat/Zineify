@@ -531,6 +531,20 @@ export class AppController {
     });
   }
 
+  _restoreSnapshot(snapshot) {
+    this.state.allPageImages = snapshot.allPageImages;
+    this.state.pageFlips = snapshot.pageFlips;
+    this.state.pageRotations = { ...(snapshot.pageRotations || {}) };
+    this.state.pageZooms = snapshot.pageZooms;
+    this.state.pageTransforms = structuredClone(snapshot.pageTransforms || {});
+    this.state.pageTexts = structuredClone(snapshot.pageTexts || {});
+    this.state.layoutPresetId = snapshot.layoutPresetId || this.state.layoutPresetId;
+    this.state.gridSize = { ...this.state.gridSize, ...(snapshot.gridSize || {}) };
+    this.state.totalPages = this.state.getFilledPageCount();
+    this.state.resetWorkflowStatus();
+    this.renderCurrentLayout();
+  }
+
   handleUndo() {
     if (this.undoManager.isEmpty) {
       toast.info('Nothing to Undo', 'No recent actions to undo.');
@@ -542,17 +556,7 @@ export class AppController {
     if (!snapshot) {
       return;
     }
-    this.state.allPageImages = snapshot.allPageImages;
-    this.state.pageFlips = snapshot.pageFlips;
-    this.state.pageRotations = { ...(snapshot.pageRotations || {}) };
-    this.state.pageZooms = snapshot.pageZooms;
-    this.state.pageTransforms = structuredClone(snapshot.pageTransforms || {});
-    this.state.pageTexts = structuredClone(snapshot.pageTexts || {});
-    this.state.layoutPresetId = snapshot.layoutPresetId || this.state.layoutPresetId;
-    this.state.gridSize = { ...this.state.gridSize, ...(snapshot.gridSize || {}) };
-    this.state.totalPages = this.state.getFilledPageCount();
-    this.state.resetWorkflowStatus();
-    this.renderCurrentLayout();
+    this._restoreSnapshot(snapshot);
     toast.info('Undone', snapshot.description || 'Action undone');
   }
 
@@ -563,17 +567,7 @@ export class AppController {
       toast.info('Nothing to Redo', 'No undone actions are available.');
       return;
     }
-    this.state.allPageImages = snapshot.allPageImages;
-    this.state.pageFlips = snapshot.pageFlips;
-    this.state.pageRotations = { ...(snapshot.pageRotations || {}) };
-    this.state.pageZooms = snapshot.pageZooms;
-    this.state.pageTransforms = structuredClone(snapshot.pageTransforms || {});
-    this.state.pageTexts = structuredClone(snapshot.pageTexts || {});
-    this.state.layoutPresetId = snapshot.layoutPresetId || this.state.layoutPresetId;
-    this.state.gridSize = { ...this.state.gridSize, ...(snapshot.gridSize || {}) };
-    this.state.totalPages = this.state.getFilledPageCount();
-    this.state.resetWorkflowStatus();
-    this.renderCurrentLayout();
+    this._restoreSnapshot(snapshot);
     toast.info('Redone', snapshot.description || 'Action redone');
   }
 

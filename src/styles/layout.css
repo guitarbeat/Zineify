@@ -271,82 +271,7 @@ html, body {
   bottom: 4px !important;
 }
 
-/* ─── Brand Panel (Card 0) — Keeps Zine-ify Logo Sticker ──── */
-.brand-panel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.4rem;
-  height: 100%;
-  padding: 0.5rem 0.65rem;
-  border: none;
-  border-radius: 22px;
-  background-color: var(--newsprint-bg);
-  background-image: var(--texture-halftone), var(--texture-paper);
-  background-size: 8px 8px, 160px 160px;
-  clip-path: var(--clip-deckle-panel);
-  box-shadow: inset 0 0 0 1.5px var(--deckle-inner-rim);
-  cursor: grab;
-  user-select: none;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.brand-panel:active {
-  cursor: grabbing;
-}
-
-.brand-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.brand-logo-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex: 1 1 auto;
-  min-width: 0;
-  height: 100%;
-}
-
-.brand-logo-img {
-  display: block;
-  height: clamp(3.85rem, 11vh, 6.75rem);
-  max-height: 100%;
-  width: auto;
-  max-width: 100%;
-  aspect-ratio: 2.15 / 1;
-  object-fit: cover;
-  object-position: center 50%;
-  border-radius: 2px;
-}
-
-.brand-icon-actions {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 0.3rem;
-  flex-shrink: 0;
-}
-
-.app-header-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: stretch;
-  gap: 0.35rem;
-  width: 100%;
-  flex-shrink: 0;
-}
-
-.brand-preview-btn,
-.brand-export-btn {
+.brand-export-btn  {
   width: auto;
   min-height: 1.7rem;
   padding: 0.2rem 0.58rem;
@@ -362,14 +287,6 @@ html, body {
   border-radius: 9999px !important;
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.header-actions-divider {
-  width: 1px;
-  height: 1.1rem;
-  background-color: rgba(247, 242, 231, 0.24);
-  margin: 0 0.1rem;
   flex-shrink: 0;
 }
 
@@ -395,16 +312,7 @@ html, body {
   opacity: 0.7;
 }
 
-/* Secondary Preview Fold Button — Newsprint Cutout Button */
-.brand-preview-btn {
-  background: var(--cutout-btn-bg) !important;
-  color: var(--cutout-btn-ink) !important;
-  border: 1.5px solid var(--cutout-btn-border) !important;
-  box-shadow: 1.5px 1.5px 0 #080706 !important;
-}
-
-.brand-preview-btn:hover:not(:disabled),
-.brand-preview-btn.is-active {
+.brand-preview-btn.is-active  {
   background: var(--primary-vibrant) !important;
   color: #ffffff !important;
   border-color: #ffffff !important;
@@ -507,22 +415,6 @@ html, body {
   display: none !important;
 }
 
-/* Center Grabber Pill inside every Panel Head Bar (PhotoEditExample style) */
-.vsplit-headbar-grabber {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -55%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.2rem 0.45rem;
-  cursor: ns-resize;
-  z-index: 12;
-  touch-action: none;
-  user-select: none;
-}
-
 .vsplit-headbar-grabber .vsplit-pill {
   display: inline-flex;
   align-items: center;
@@ -598,37 +490,10 @@ html, body {
   min-width: 0;
 }
 
-.snap-card-grip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.15rem;
-  height: 1.15rem;
-  padding: 0;
-  border-radius: 2px;
-  color: var(--cutout-header-muted);
-  opacity: 0.7;
-  cursor: ns-resize;
-  flex-shrink: 0;
-  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.snap-card-handle:hover .snap-card-grip,
-.brand-panel:hover .snap-card-grip,
-.snap-card-grip:hover {
+.snap-card-handle:hover .snap-card-grip {
   opacity: 1;
   color: var(--cutout-header-ink);
   background: rgba(255, 255, 255, 0.12);
-}
-
-.snap-card-grip:active {
-  cursor: ns-resize;
-}
-
-.snap-card-grip-svg {
-  display: block;
-  width: 8px;
-  height: 12px;
 }
 
 /* Rugged cutout header title */
@@ -692,12 +557,6 @@ html, body {
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
-.header-tool-label {
-  font-size: 0.73rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
 .header-tool-btn:hover:not(:disabled) {
   background: var(--primary-vibrant);
   color: #ffffff;
@@ -713,51 +572,6 @@ html, body {
   cursor: not-allowed;
 }
 
-.clear-inline-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 1.85rem;
-  padding: 0.25rem 0.65rem;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 9999px;
-  background: var(--surface-bg);
-  color: var(--accent-dark);
-  font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.clear-inline-btn:hover {
-  border-color: var(--primary-vibrant);
-  color: var(--primary-vibrant);
-  background: var(--primary-glow);
-}
-
-.snap-card-close {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  border: 1.5px solid var(--cutout-btn-border);
-  border-radius: 50%;
-  background: var(--cutout-btn-bg);
-  color: var(--cutout-btn-ink);
-  box-shadow: 1.5px 1.5px 0 #080706;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.snap-card-close:hover {
-  background: var(--primary-vibrant);
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
 .snap-card-body {
   flex: 1 1 auto;
   min-height: 0;
@@ -769,15 +583,6 @@ html, body {
   justify-content: flex-start;
   gap: 0.45rem;
   box-sizing: border-box;
-}
-
-/* ─── Unified Studio Controls Panel & Collapsible Head-Bar Sections ─── */
-.studio-controls-body {
-  justify-content: flex-start;
-  gap: 0;
-  padding: 0.35rem 0.65rem 0.55rem;
-  overflow-y: auto;
-  overflow-x: hidden;
 }
 
 /* In PhotoEditExample VerticalSplit mode on desktop, lay out the 3 studio sections side-by-side in a responsive deck */
@@ -831,140 +636,6 @@ html, body {
   }
 }
 
-.studio-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  padding: 0.36rem 0 0.42rem;
-  border-bottom: none;
-  flex-shrink: 0;
-  transition: flex 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.studio-section:last-child {
-  padding-bottom: 0.25rem;
-}
-
-.vsplit-reveal-grid {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition:
-    grid-template-rows 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.2s ease;
-}
-
-.vsplit-reveal-inner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-.vsplit-section-divider {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 11px;
-  margin: 0.05rem 0;
-  cursor: pointer;
-  user-select: none;
-  flex-shrink: 0;
-}
-
-.vsplit-section-divider::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  border-top: 1.5px dashed var(--border-color);
-  transform: translateY(-50%);
-  transition: border-color 0.15s ease;
-}
-
-.vsplit-section-pill {
-  position: relative;
-  z-index: 2;
-  width: 1.65rem;
-  height: 4px;
-  border-radius: 9999px;
-  background: var(--border-strong);
-  opacity: 0.42;
-  transition: width 0.18s cubic-bezier(0.22, 1, 0.36, 1), height 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
-}
-
-.vsplit-section-divider:hover::before,
-.vsplit-section-divider:focus-visible::before {
-  border-color: var(--primary-vibrant);
-}
-
-.vsplit-section-divider:hover .vsplit-section-pill,
-.vsplit-section-divider:focus-visible .vsplit-section-pill {
-  width: 2.5rem;
-  height: 5px;
-  background: var(--primary-vibrant);
-  opacity: 0.95;
-}
-
-/* Tactile Section Head Bar inside Studio Controls */
-.studio-section-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
-  min-height: 1.95rem;
-  padding: 0.22rem 0.5rem;
-  border-radius: 9999px;
-  background-color: rgba(28, 24, 23, 0.06);
-  border: 1px solid var(--border-color);
-  cursor: pointer;
-  user-select: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-[data-theme="dark"] .studio-section-header {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.studio-section-header:hover {
-  background-color: rgba(224, 36, 36, 0.08);
-  border-color: var(--primary-vibrant);
-}
-
-.studio-section-grabber {
-  width: 1.5rem;
-  height: 3.5px;
-  border-radius: 9999px;
-  background: var(--border-strong);
-  opacity: 0.35;
-  flex-shrink: 0;
-  transition: width 0.16s ease, background-color 0.15s ease, opacity 0.15s ease;
-}
-
-.studio-section-header:hover .studio-section-grabber {
-  width: 2.1rem;
-  background: var(--primary-vibrant);
-  opacity: 0.85;
-}
-
-.studio-section-title {
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--accent-dark);
-  margin: 0;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.studio-section-header .vsplit-summary-accessory {
-  color: var(--muted-ink);
-  font-size: 0.68rem;
-  font-weight: 600;
-}
-
 /* SmartSheet unit segmented buttons inside light newsprint section header */
 .studio-section-header .smart-sheet-unit-seg {
   background: var(--surface-bg);
@@ -998,37 +669,8 @@ html, body {
   border-color: var(--primary-vibrant);
 }
 
-.studio-section-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.45rem;
-  height: 1.45rem;
-  padding: 0;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 50%;
-  background: var(--surface-bg);
-  color: var(--accent-dark);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-
-.studio-section-toggle:hover {
-  background: var(--primary-vibrant);
-  color: #ffffff;
-  border-color: var(--primary-vibrant);
-}
-
 .studio-section-toggle .icon-compact {
   font-size: 15px;
-}
-
-.studio-section-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.38rem;
-  padding-top: 0.12rem;
 }
 
 .studio-section.is-collapsed {
@@ -1187,44 +829,6 @@ html, body {
   display: none !important;
 }
 
-.empty-sheet-banner-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--muted-ink);
-}
-
-.empty-sheet-banner-icon {
-  font-size: 15px;
-  color: var(--primary-vibrant);
-}
-
-.empty-sheet-sample-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.28rem;
-  padding: 0.22rem 0.68rem;
-  border: 1.5px solid #0e0d0c;
-  border-radius: 9999px;
-  background: var(--primary-vibrant);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 0.71rem;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 1.5px 1.5px 0 #080706;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.12s ease;
-}
-
-.empty-sheet-sample-btn:hover {
-  background: var(--primary-deep);
-}
-
 /* Canvas Print View / Upright View Segmented Toggle */
 .canvas-view-seg {
   display: inline-flex;
@@ -1296,34 +900,6 @@ html, body {
   gap: 0.2rem;
 }
 
-.display-reset-btn {
-  width: auto;
-  min-height: 1.48rem;
-  padding: 0.14rem 0.52rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.2rem;
-  border: 1.5px solid var(--cutout-btn-border) !important;
-  border-radius: 9999px !important;
-  background: var(--cutout-btn-bg) !important;
-  color: var(--cutout-btn-ink) !important;
-  box-shadow: 1.5px 1.5px 0 #080706 !important;
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: none;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.display-reset-btn:hover:not(:disabled) {
-  background: var(--primary-vibrant) !important;
-  color: #ffffff !important;
-  border-color: #ffffff !important;
-}
-
 /* ─── VerticalSplit Handle Accessories, Mini-Overlays & Split Dividers ─── */
 .vsplit-leading-group {
   display: inline-flex;
@@ -1338,19 +914,6 @@ html, body {
   align-items: center;
   gap: 0.28rem;
   flex-shrink: 0;
-}
-
-.vsplit-summary-accessory {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--cutout-header-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  opacity: 0.9;
-  transition: opacity 0.15s ease, color 0.15s ease;
 }
 
 .vsplit-detent-btn {
@@ -1391,27 +954,10 @@ html, body {
   font-size: 14px;
 }
 
-.vsplit-collapsible-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  flex: 1 1 auto;
-  min-height: 0;
-  gap: 0.22rem;
-  transition: opacity 0.18s ease;
-}
-
 .smart-sheet-body-controls {
   display: flex;
   flex-direction: column;
   gap: 0.42rem;
-}
-
-/* Mini-Overlay Quick Action Accessories & Split Presets */
-.vsplit-mini-overlay-actions {
-  display: none;
-  align-items: center;
-  gap: 0.25rem;
 }
 
 .snap-card.is-mini-overlay .vsplit-mini-overlay-actions {
@@ -1537,22 +1083,6 @@ body.vsplit-axis-columns #card-controls .vsplit-split-presets {
   display: none;
 }
 
-/* Interactive Split Divider Handle Bar */
-.vsplit-divider {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: ns-resize;
-  z-index: 25;
-  touch-action: none;
-  user-select: none;
-}
-
 .vsplit-pill {
   display: inline-flex;
   align-items: center;
@@ -1643,7 +1173,6 @@ body.is-peeking-bg #card-zine .snap-card-body--canvas {
   transition: opacity 0.28s ease;
 }
 
-
 /* ─── Mobile Stacked Layout (< 768px) ─────────────────────── */
 @media (max-width: 767px) {
   html, body {
@@ -1701,13 +1230,12 @@ body.is-peeking-bg #card-zine .snap-card-body--canvas {
     overflow: visible;
   }
 
-  .snap-card-handle,
-  .brand-panel {
+  .snap-card-handle {
     cursor: default;
   }
 
-  .snap-card-grip,
-  .ui-resizable-handle {
+  
+  .ui-resizable-handle  {
     display: none !important;
   }
 }
@@ -1743,30 +1271,6 @@ body.is-peeking-bg #card-zine .snap-card-body--canvas {
 }
 
 .card-collapse-toggle-btn:hover {
-  background: var(--primary-vibrant);
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-.compact-browse-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  min-height: 1.6rem;
-  padding: 0.15rem 0.55rem;
-  border: 1.5px solid var(--cutout-btn-border);
-  border-radius: 9999px;
-  background: var(--cutout-btn-bg);
-  color: var(--cutout-btn-ink);
-  box-shadow: 1.5px 1.5px 0 #080706;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.compact-browse-btn:hover {
   background: var(--primary-vibrant);
   color: #ffffff;
   border-color: #ffffff;
@@ -1847,12 +1351,6 @@ body.is-peeking-bg #card-zine .snap-card-body--canvas {
   align-items: center;
   gap: 0.45rem;
   flex-shrink: 0;
-}
-
-.vsplit-sep {
-  color: var(--cutout-header-muted);
-  opacity: 0.6;
-  font-size: 0.72rem;
 }
 
 .vsplit-grabber-zone {

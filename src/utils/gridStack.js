@@ -504,8 +504,8 @@ export function toggleCardCollapse(cardId) {
 
 export function resetToDefaults() {
   vsplitState.axis = 'vertical';
-  vsplitState.fraction = 0.68;
-  vsplitState.lastExpandedFraction = 0.68;
+  vsplitState.fraction = 0.76;
+  vsplitState.lastExpandedFraction = 0.76;
   vsplitState.activeTab = 'upload';
   vsplitState.isPeeking = false;
   document.body.classList.remove('is-peeking-bg');

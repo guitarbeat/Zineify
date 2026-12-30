@@ -185,26 +185,54 @@ test.describe('GridStack Layout', () => {
   test('__resetPanelLayout resets vsplit layout state to defaults', async ({ page }) => {
     await page.goto('/');
 
-    const state = await page.evaluate(() => {
-      if (typeof window.__setVSplitAxis === 'function') {
+    const result = await page.evaluate(() => {
+      const workspace = document.getElementById('vsplit-workspace');
+      const initialFraction = Number(workspace?.style.getPropertyValue('--vsplit-fraction'));
+
+      const hasAxisSetter = typeof window.__setVSplitAxis === 'function';
+      const hasFractionSetter = typeof window.__setVSplitFraction === 'function';
+      const hasReset = typeof window.__resetPanelLayout === 'function';
+      if (hasAxisSetter) {
         window.__setVSplitAxis('horizontal');
       }
-      if (typeof window.__setVSplitFraction === 'function') {
+      if (hasFractionSetter) {
         window.__setVSplitFraction(0.45);
       }
 
-      if (typeof window.__resetPanelLayout === 'function') {
+      const beforeRaw = localStorage.getItem('zine-vsplit-state-v2');
+      const before = beforeRaw ? JSON.parse(beforeRaw) : null;
+
+      if (hasReset) {
         window.__resetPanelLayout();
       }
 
       const raw = localStorage.getItem('zine-vsplit-state-v2');
-      return raw ? JSON.parse(raw) : null;
+      return {
+        hasAxisSetter,
+        hasFractionSetter,
+        hasReset,
+        initialFraction,
+        before,
+        after: raw ? JSON.parse(raw) : null,
+        domAxis: workspace?.getAttribute('data-vsplit-axis') || null,
+        domFraction: Number(workspace?.style.getPropertyValue('--vsplit-fraction'))
+      };
     });
 
-    expect(state).not.toBeNull();
-    expect(state.axis).toBe('vertical');
-    expect(state.fraction).toBeCloseTo(0.68, 2);
-    expect(state.activeTab).toBe('upload');
+    expect(result.hasAxisSetter).toBe(true);
+    expect(result.hasFractionSetter).toBe(true);
+    expect(result.hasReset).toBe(true);
+    expect(result.before).not.toBeNull();
+    expect(result.before.axis).toBe('horizontal');
+    expect(result.before.fraction).toBeCloseTo(0.45, 2);
+    expect(result.after).not.toBeNull();
+    expect(result.after.axis).toBe('vertical');
+    expect(result.after.activeTab).toBe('upload');
+    // Reset should restore the split used on first load, not a different leftover fraction.
+    expect(result.initialFraction).toBeCloseTo(0.76, 2);
+    expect(result.after.fraction).toBeCloseTo(result.initialFraction, 2);
+    expect(result.domAxis).toBe('vertical');
+    expect(result.domFraction).toBeCloseTo(result.initialFraction, 2);
   });
 
 });

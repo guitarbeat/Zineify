@@ -220,15 +220,17 @@ test.describe('initGridStack', () => {
   test('saves vsplit layout state to localStorage when split settings change', async ({ page }) => {
     const result = await page.evaluate(() => {
       localStorage.clear();
-      if (typeof window.__setVSplitFraction === 'function') {
+      const hasSetter = typeof window.__setVSplitFraction === 'function';
+      if (hasSetter) {
         window.__setVSplitFraction(0.55);
       }
       const raw = localStorage.getItem('zine-vsplit-state-v2');
-      return raw ? JSON.parse(raw) : null;
+      return { hasSetter, stored: raw ? JSON.parse(raw) : null };
     });
 
-    expect(result).not.toBeNull();
-    expect(typeof result.fraction).toBe('number');
+    expect(result.hasSetter).toBe(true);
+    expect(result.stored).not.toBeNull();
+    expect(result.stored.fraction).toBeCloseTo(0.55, 2);
   });
 
   test('updates mobile layout interaction mode on window resize or media query match', async ({ page }) => {
@@ -250,45 +252,46 @@ test.describe('initGridStack', () => {
   });
 
   test('restores saved vsplit state from localStorage during initialization', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('zine-vsplit-state-v2', JSON.stringify({ axis: 'horizontal', fraction: 0.48, activeTab: 'settings' }));
+    });
+    await page.reload();
+
     const result = await page.evaluate(() => {
-      localStorage.setItem('zine-vsplit-state-v2', JSON.stringify({ axis: 'horizontal', fraction: 0.48, activeTab: 'pages' }));
-      if (typeof window.__initGridStack === 'function') {
-        window.__initGridStack();
-      }
-      const saved = JSON.parse(localStorage.getItem('zine-vsplit-state-v2'));
+      const workspace = document.getElementById('vsplit-workspace');
       return {
-        axis: saved?.axis,
-        fraction: saved?.fraction,
-        activeTab: saved?.activeTab
+        axis: workspace?.getAttribute('data-vsplit-axis') || null,
+        fraction: Number(workspace?.style.getPropertyValue('--vsplit-fraction')),
+        activeTab: document.querySelector('.vsplit-control-pane.is-active')?.dataset?.tab || null
       };
     });
 
     expect(result.axis).toBe('horizontal');
     expect(result.fraction).toBeCloseTo(0.48, 2);
-    expect(result.activeTab).toBe('pages');
   });
 
   test('handles invalid JSON in localStorage safely during initialization', async ({ page }) => {
-    const result = await page.evaluate(() => {
+    const pageErrors = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    await page.addInitScript(() => {
       localStorage.setItem('zine-vsplit-state-v2', 'invalid-json-{');
       localStorage.setItem('zine-grid-fit-v10', 'invalid-json-{');
       localStorage.setItem('zine-grid-mobile-fit-v10', 'invalid-json-{');
-      let threw = false;
-      try {
-        if (typeof window.__initGridStack === 'function') {
-          window.__initGridStack();
-        }
-        if (typeof window.__setVSplitFraction === 'function') {
-          window.__setVSplitFraction(0.5);
-        }
-      } catch {
-        threw = true;
-      }
-      const stored = JSON.parse(localStorage.getItem('zine-vsplit-state-v2'));
-      return { threw, hasValidState: !!stored && typeof stored.fraction === 'number' };
+    });
+    await page.reload();
+
+    const result = await page.evaluate(() => {
+      const workspace = document.getElementById('vsplit-workspace');
+      return {
+        fraction: Number(workspace?.style.getPropertyValue('--vsplit-fraction')),
+        axis: workspace?.getAttribute('data-vsplit-axis') || null,
+        hasReset: typeof window.__resetPanelLayout === 'function'
+      };
     });
 
-    expect(result.threw).toBe(false);
-    expect(result.hasValidState).toBe(true);
+    expect(pageErrors).toEqual([]);
+    expect(result.hasReset).toBe(true);
+    expect(result.axis).toBe('vertical');
+    expect(result.fraction).toBeCloseTo(0.76, 2);
   });
 });

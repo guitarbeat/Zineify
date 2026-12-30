@@ -113,9 +113,3 @@
   z-index: 1;
 }
 
-.paper-surface {
-  background-color: var(--surface-bg);
-  background-image: var(--surface-paper-stack);
-  background-size: auto, 100% 100%;
-}
-

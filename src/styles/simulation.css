@@ -276,13 +276,6 @@
   padding: 0.65rem 0.85rem;
 }
 
-.fold-booklet-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
 /* ── Fold Guide Tab Pane ──────────────────────────────────── */
 
 .fold-guide-body,
@@ -916,7 +909,6 @@
   .smart-sheet-stepper-btn,
   .smart-sheet-unit-btn,
   .smart-sheet-select,
-  .smart-sheet-orientation-btn,
   .workspace-config-toggle,
   .fold-tab-btn,
   .fold-modal-close-btn,
@@ -924,8 +916,7 @@
   .booklet-spread-dot,
   .fold-3d-spread-btn,
   .fold-3d-spread-nav-btn,
-  .card-collapse-toggle-btn,
-  .compact-browse-btn {
+  .card-collapse-toggle-btn {
     min-height: 44px !important;
     min-width: 44px !important;
   }

@@ -705,53 +705,6 @@
   background: rgba(255, 85, 85, 0.03);
 }
 
-.sheet-bleed-label {
-  position: absolute;
-  top: 4px;
-  right: 6px;
-  padding: 0.12rem 0.4rem;
-  background: var(--primary-vibrant);
-  color: #ffffff;
-  border-radius: 4px;
-  font-family: var(--font-sans);
-  font-size: 0.62rem;
-  font-weight: 600;
-}
-
-/* ── Drag-to-reorder live preview ─────────────────── */
-.drag-drop-preview {
-  position: absolute;
-  inset: 0;
-  z-index: 25;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--primary-glow);
-  pointer-events: none;
-}
-
-.drag-drop-preview-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  opacity: 0.3;
-}
-
-.drag-drop-preview-badge {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 2px;
-  background: var(--primary-vibrant);
-  color: #ffffff;
-}
-
 /* ── Print Preview Modal ──────────────────────────── */
 body.print-preview-open {
   overflow: hidden !important;
@@ -1884,12 +1837,6 @@ body.print-preview-open {
   gap: 0.22rem;
 }
 
-.spe-field-row {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
 .spe-field-label {
   font-size: 0.68rem;
   font-weight: 700;
@@ -2044,39 +1991,6 @@ body.print-preview-open {
 
 [data-theme="dark"] .spe-font-preview-meta {
   color: #f28b8b;
-}
-
-/* ── Rotation Slider & Quick Degree Pills ── */
-.spe-rotation-preset-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
-  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
-  background: var(--surface-muted, rgba(0, 0, 0, 0.05));
-  color: var(--muted-ink, #4b5563);
-  cursor: pointer;
-  transition: all 0.14s ease;
-}
-
-.spe-rotation-preset-btn:hover {
-  background: var(--primary-vibrant, #e02424);
-  border-color: var(--primary-vibrant, #e02424);
-  color: #ffffff;
-}
-
-[data-theme="dark"] .spe-rotation-preset-btn {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #9ca3af;
-}
-
-[data-theme="dark"] .spe-rotation-preset-btn:hover {
-  background: var(--primary-vibrant, #e02424);
-  border-color: var(--primary-vibrant, #e02424);
-  color: #ffffff;
 }
 
 .spe-rotation-quick-pills {
@@ -2315,6 +2229,4 @@ body.print-preview-open {
   opacity: 1;
   background: rgba(239, 68, 68, 0.15);
 }
-
-
 

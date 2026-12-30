@@ -455,19 +455,7 @@ export class ExportService {
       const cells = [];
 
       for (let slot = 0; slot < slotsPerSheet; slot++) {
-        const rawSlot = template?.layout ? template.layout[slot] : null;
-        let pageNum, upsideDown;
-
-        if (typeof rawSlot === 'number') {
-          pageNum = rawSlot;
-          upsideDown = template.upsideDownPages?.includes(rawSlot) ?? false;
-        } else if (rawSlot && typeof rawSlot === 'object') {
-          pageNum = rawSlot.page;
-          upsideDown = Boolean(rawSlot.upsideDown);
-        } else {
-          pageNum = slot + 1;
-          upsideDown = false;
-        }
+        const { pageNum, upsideDown } = this._getSlotInfo(template, slot);
 
         const pageIndex = (s * slotsPerSheet) + (pageNum - 1);
         const rawUrl = this.state.allPageImages[pageIndex] || null;

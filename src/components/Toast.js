@@ -200,6 +200,7 @@ class Toast {
 // Export singleton instance
 export const toast = new Toast();
 
-if (typeof window !== 'undefined' && (import.meta.env?.DEV || (typeof process !== 'undefined' && process.env.NODE_ENV !== 'production')) && new URLSearchParams(window.location.search).has('expose-toast')) {
+const isLocalToastHost = typeof window !== 'undefined' && (window.location?.hostname === 'localhost' || window.location?.hostname === '127.0.0.1');
+if (typeof window !== 'undefined' && (import.meta.env?.DEV || isLocalToastHost || (typeof process !== 'undefined' && process.env.NODE_ENV !== 'production')) && new URLSearchParams(window.location.search).has('expose-toast')) {
   window.__zineifyToast = toast;
 }

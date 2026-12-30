@@ -91,7 +91,11 @@ export class PDFProcessor extends MediaProcessor {
         this.fileUrl = null;
       }
       if (this.pdf) {
-        this.pdf.destroy();
+        if (typeof this.pdf.destroy === 'function') {
+          this.pdf.destroy();
+        } else if (typeof this.pdf.cleanup === 'function') {
+          this.pdf.cleanup();
+        }
         this.pdf = null;
       }
 
@@ -329,7 +333,11 @@ export class PDFProcessor extends MediaProcessor {
     this.loadingTask = null;
 
     if (this.pdf) {
-      this.pdf.destroy();
+      if (typeof this.pdf.destroy === 'function') {
+        this.pdf.destroy();
+      } else if (typeof this.pdf.cleanup === 'function') {
+        this.pdf.cleanup();
+      }
       this.pdf = null;
     }
 
@@ -373,7 +381,11 @@ export class PDFProcessor extends MediaProcessor {
     this.loadingTask?.destroy().catch(() => {});
     this.loadingTask = null;
     if (this.pdf) {
-      this.pdf.destroy();
+      if (typeof this.pdf.destroy === 'function') {
+        this.pdf.destroy();
+      } else if (typeof this.pdf.cleanup === 'function') {
+        this.pdf.cleanup();
+      }
       this.pdf = null;
     }
     if (this.fileUrl) {

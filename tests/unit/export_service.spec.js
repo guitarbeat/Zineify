@@ -99,7 +99,7 @@ test.describe('ExportService', () => {
 
       const html = exportService.buildSheetsHtml();
       expect(html).toContain('src="url1"');
-      expect(html).toContain('background:#f0f0f0;');
+      expect(html).toContain('background:#ffffff;');
     });
 
     test('handles basic sequential layout', () => {
@@ -131,6 +131,7 @@ test.describe('ExportService', () => {
         save: () => {},
         beginPath: () => {},
         rect: () => {},
+        fillRect: () => {},
         clip: () => { clipCalled = true; },
         translate: () => {},
         rotate: () => {},
@@ -163,7 +164,7 @@ test.describe('ExportService', () => {
     test('calculates dimensions correctly for tall images', () => {
       let drawImageArgs = null;
       const mockCtx = {
-        save: () => {}, beginPath: () => {}, rect: () => {}, clip: () => {},
+        save: () => {}, beginPath: () => {}, rect: () => {}, fillRect: () => {}, clip: () => {},
         translate: () => {}, rotate: () => {}, restore: () => {},
         drawImage: (...args) => { drawImageArgs = args; },
       };

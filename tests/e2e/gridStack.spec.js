@@ -140,81 +140,71 @@ test.describe('GridStack Layout', () => {
   });
 
 
-  test('initGridStack initializes gridstack and exports window global helpers', async ({ page }) => {
+  test('initGridStack exports window global helpers', async ({ page }) => {
     await page.goto('/');
 
     const result = await page.evaluate(() => {
       const gridEl = document.querySelector('.grid-stack');
-      const hasGridstack = !!(gridEl && gridEl.gridstack);
       return {
-        hasGridstack,
+        hasGridEl: !!gridEl,
         hasReset: typeof window.__resetPanelLayout === 'function',
-        hasResize: typeof window.__resizePanels === 'function',
+        hasSetVSplitAxis: typeof window.__setVSplitAxis === 'function',
         hasOverlaps: typeof window.__layoutHasOverlaps === 'function'
       };
     });
 
-    expect(result.hasGridstack).toBe(true);
+    expect(result.hasGridEl).toBe(true);
     expect(result.hasReset).toBe(true);
-    expect(result.hasResize).toBe(true);
+    expect(result.hasSetVSplitAxis).toBe(true);
     expect(result.hasOverlaps).toBe(true);
   });
 
   test('initGridStack handles missing grid element safely', async ({ page }) => {
     await page.goto('/');
 
-    const result = await page.evaluate(async () => {
-      // Remove grid element and delete globals
-      delete window.__resetPanelLayout;
-      delete window.__resizePanels;
-      delete window.__layoutHasOverlaps;
-
+    const result = await page.evaluate(() => {
       const gridEl = document.querySelector('.grid-stack');
       if (gridEl) {
         gridEl.remove();
       }
 
-      // Dynamically re-run initGridStack
-      if (typeof window.__initGridStack === 'function') {
-        window.__initGridStack();
-      }
+      const returned = typeof window.__initGridStack === 'function' ? window.__initGridStack() : 'missing';
 
       return {
+        returnedUndefined: returned === undefined,
         hasReset: typeof window.__resetPanelLayout === 'function',
-        hasResize: typeof window.__resizePanels === 'function',
         hasOverlaps: typeof window.__layoutHasOverlaps === 'function'
       };
     });
 
-    expect(result.hasReset).toBe(false);
-    expect(result.hasResize).toBe(false);
-    expect(result.hasOverlaps).toBe(false);
+    expect(result.returnedUndefined).toBe(true);
+    expect(result.hasReset).toBe(true);
+    expect(result.hasOverlaps).toBe(true);
   });
 
-  test('__resetPanelLayout clears grid storage keys', async ({ page }) => {
+  test('__resetPanelLayout resets vsplit layout state to defaults', async ({ page }) => {
     await page.goto('/');
 
-    const cleared = await page.evaluate(() => {
-      localStorage.setItem('zine-grid-v8', '["test"]');
-      localStorage.setItem('zine-grid-mobile-v8', '["test"]');
-
-      // Override location.reload to avoid page navigation during test
-      const origReload = window.location.reload;
-      window.location.reload = () => {};
+    const state = await page.evaluate(() => {
+      if (typeof window.__setVSplitAxis === 'function') {
+        window.__setVSplitAxis('horizontal');
+      }
+      if (typeof window.__setVSplitFraction === 'function') {
+        window.__setVSplitFraction(0.45);
+      }
 
       if (typeof window.__resetPanelLayout === 'function') {
         window.__resetPanelLayout();
       }
 
-      const desktopKey = localStorage.getItem('zine-grid-v8');
-      const mobileKey = localStorage.getItem('zine-grid-mobile-v8');
-
-      window.location.reload = origReload;
-
-      return desktopKey === null && mobileKey === null;
+      const raw = localStorage.getItem('zine-vsplit-state-v2');
+      return raw ? JSON.parse(raw) : null;
     });
 
-    expect(cleared).toBe(true);
+    expect(state).not.toBeNull();
+    expect(state.axis).toBe('vertical');
+    expect(state.fraction).toBeCloseTo(0.68, 2);
+    expect(state.activeTab).toBe('upload');
   });
 
 });

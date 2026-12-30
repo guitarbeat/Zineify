@@ -2,29 +2,23 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Zine3DViewer', () => {
   test.beforeEach(async ({ page }) => {
-    // Navigate to root to ensure we are served from Vite server
+    // Navigate to root on the preview server and load the bundled Zine3DViewer class via window.app
     await page.goto('/');
+    await page.waitForFunction(() => window.app && typeof window.app.getZine3DViewerClass === 'function');
 
-    // Inject test HTML
-    await page.setContent(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <style>#container { width: 800px; height: 600px; }</style>
-        </head>
-        <body>
-          <div id="container"></div>
-          <script type="module">
-            // Import from unbundled source code using dev server!
-            import { Zine3DViewer } from '/src/components/Zine3DViewer.js';
-            window.Zine3DViewer = Zine3DViewer;
-            window.viewerState = {}; // Used to report test state
-          </script>
-        </body>
-      </html>
-    `);
+    await page.evaluate(async () => {
+      window.Zine3DViewer = await window.app.getZine3DViewerClass();
+      window.viewerState = {};
+      let container = document.getElementById('container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'container';
+        container.style.width = '800px';
+        container.style.height = '600px';
+        document.body.appendChild(container);
+      }
+    });
 
-    // Wait for the module to load
     await page.waitForFunction(() => window.Zine3DViewer !== undefined);
   });
 

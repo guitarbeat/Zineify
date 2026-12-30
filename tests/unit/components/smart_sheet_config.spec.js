@@ -44,7 +44,6 @@ test.describe('SmartSheetConfig Component', () => {
     // Check initial render
     expect(container.querySelector('.smart-sheet-config')).toBeTruthy();
     expect(container.querySelector('select[data-field="paperSize"]').value).toBe('letter');
-    expect(container.querySelector('.smart-sheet-orientation-btn[data-value="landscape"]').classList.contains('is-active')).toBe(true);
     expect(container.querySelector('.smart-sheet-unit-btn[data-unit="in"]').classList.contains('is-active')).toBe(true);
   });
 
@@ -60,7 +59,6 @@ test.describe('SmartSheetConfig Component', () => {
     expect(config.state.customPaper.width).toBe(PAPER_SIZES.a4.width);
 
     expect(container.querySelector('select[data-field="paperSize"]').value).toBe('a4');
-    expect(container.querySelector('.smart-sheet-orientation-btn[data-value="portrait"]').classList.contains('is-active')).toBe(true);
   });
 
   test('emits onChange when unit is changed', () => {
@@ -93,21 +91,20 @@ test.describe('SmartSheetConfig Component', () => {
     expect(config.state.unit).toBe('mm');
   });
 
-  test('emits onChange when orientation is changed', () => {
+  test('setOrientation keeps landscape orientation and emits onChange', () => {
     let emitted = null;
     const config = new SmartSheetConfig(container, {
       initialOrientation: 'landscape',
       onChange: (state) => { emitted = state; }
     });
 
-    const portraitBtn = container.querySelector('.smart-sheet-orientation-btn[data-value="portrait"]');
-    portraitBtn.click();
+    config.setOrientation('portrait');
 
-    expect(config.state.orientation).toBe('portrait');
-    expect(emitted.orientation).toBe('portrait');
+    expect(config.state.orientation).toBe('landscape');
+    expect(emitted.orientation).toBe('landscape');
   });
 
-  test('ignores invalid orientation', () => {
+  test('normalizes invalid orientation to landscape', () => {
     let emitted = null;
     const config = new SmartSheetConfig(container, {
       initialOrientation: 'landscape',
@@ -116,10 +113,10 @@ test.describe('SmartSheetConfig Component', () => {
 
     config.setOrientation('invalid-orientation');
     expect(config.state.orientation).toBe('landscape');
-    expect(emitted).toBeNull();
+    expect(emitted.orientation).toBe('landscape');
   });
 
-  test('changes paper size and updates recommendation', () => {
+  test('changes paper size and keeps landscape orientation', () => {
     let emitted = null;
     const config = new SmartSheetConfig(container, {
       initialPaper: 'letter',
@@ -132,10 +129,8 @@ test.describe('SmartSheetConfig Component', () => {
 
     expect(config.state.paperSize).toBe('a4');
     expect(emitted.paperSize).toBe('a4');
-
-    // A4 best orientation is portrait, should auto-update
-    expect(config.state.orientation).toBe('portrait');
-    expect(emitted.orientation).toBe('portrait');
+    expect(config.state.orientation).toBe('landscape');
+    expect(emitted.orientation).toBe('landscape');
   });
 
   test('shows custom paper inputs when "custom" is selected', () => {
@@ -381,21 +376,15 @@ test.describe('SmartSheetConfig Component', () => {
   });
 
   test("paper recommendation badge visibility and text rendering", () => {
-    // a4 best is portrait
+    // a4 best is landscape
     const config = new SmartSheetConfig(container, {
       initialPaper: "a4",
-      initialOrientation: "portrait"
+      initialOrientation: "landscape"
     });
 
     let recommendEl = container.querySelector(".smart-sheet-paper-recommend");
     expect(recommendEl.classList.contains("is-visible")).toBe(true);
     expect(recommendEl.textContent).toContain("Optimal for mini-zine folding");
-
-    // Change orientation to landscape -> recommendation is-visible should be false
-    const landscapeBtn = container.querySelector(".smart-sheet-orientation-btn[data-value=\"landscape\"]");
-    landscapeBtn.click();
-    recommendEl = container.querySelector(".smart-sheet-paper-recommend");
-    expect(recommendEl.classList.contains("is-visible")).toBe(false);
 
     // Custom paper size -> recommendation is-visible should be false
     const select = container.querySelector("select[data-field=\"paperSize\"]");
@@ -444,7 +433,7 @@ test.describe('SmartSheetConfig Component', () => {
     config.setOrientation('portrait');
     config.setPaperSize('a4');
     expect(config.state.margin).toBe(5);
-    expect(config.state.orientation).toBe('portrait');
+    expect(config.state.orientation).toBe('landscape');
     expect(config.state.paperSize).toBe('a4');
   });
 

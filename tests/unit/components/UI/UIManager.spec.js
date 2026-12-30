@@ -192,15 +192,15 @@ test.describe('UIManager', () => {
 
     // with pages
     ui.updateWorkspaceState({ placedCount: 1 });
-    expect(ui.elements.clearAllBtn.style.display).toBe('');
+    expect(ui.elements.clearAllBtn.disabled).toBe(false);
     expect(ui.elements.exportPdfBtn.disabled).toBe(false);
     expect(ui.elements.view3dBtn.disabled).toBe(false);
 
     // empty
     ui.updateWorkspaceState({ placedCount: 0 });
-    expect(ui.elements.clearAllBtn.style.display).toBe('none');
+    expect(ui.elements.clearAllBtn.disabled).toBe(true);
     expect(ui.elements.exportPdfBtn.disabled).toBe(true);
-    expect(ui.elements.view3dBtn.disabled).toBe(true);
+    expect(ui.elements.view3dBtn.disabled).toBe(false);
   });
 
   test('updateUploadedFilesList creates remove button icon using DOM methods', () => {

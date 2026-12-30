@@ -15,28 +15,28 @@ test.describe("Toast Component E2E", () => {
   });
 
   test("should show success, warning, info, and error toasts with correct roles", async ({ page }) => {
-    await page.evaluate(() => {
-      window.__zineifyToast.success("Success Title", "Success Msg");
-      window.__zineifyToast.error("Error Title", "Error Msg");
-      window.__zineifyToast.warning("Warning Title", "Warning Msg");
-      window.__zineifyToast.info("Info Title", "Info Msg");
-    });
-
+    // Toast shows one notification at a time in the divider bar, replacing any previous toast
+    await page.evaluate(() => window.__zineifyToast.success("Success Title", "Success Msg"));
     const successToast = page.locator(".toast-success");
     await expect(successToast).toBeVisible();
     await expect(successToast).toHaveAttribute("role", "status");
     await expect(successToast.locator(".toast-title")).toHaveText("Success Title");
     await expect(successToast.locator(".toast-message")).toHaveText("Success Msg");
 
+    await page.evaluate(() => window.__zineifyToast.error("Error Title", "Error Msg"));
     const errorToast = page.locator(".toast-error");
     await expect(errorToast).toBeVisible();
     await expect(errorToast).toHaveAttribute("role", "alert");
 
+    await page.evaluate(() => window.__zineifyToast.warning("Warning Title", "Warning Msg"));
     const warningToast = page.locator(".toast-warning");
     await expect(warningToast).toBeVisible();
+    await expect(warningToast).toHaveAttribute("role", "status");
 
+    await page.evaluate(() => window.__zineifyToast.info("Info Title", "Info Msg"));
     const infoToast = page.locator(".toast-info");
     await expect(infoToast).toBeVisible();
+    await expect(infoToast).toHaveAttribute("role", "status");
   });
 
   test("should remove toast when close button is clicked", async ({ page }) => {

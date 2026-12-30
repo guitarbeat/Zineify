@@ -9,7 +9,7 @@ test.describe("StateStore", () => {
   });
 
   test("constructor initializes with correct default state", () => {
-    expect(store.allPageImages.length).toBe(12);
+    expect(store.allPageImages.length).toBe(8);
     expect(store.allPageImages.every(img => img === null)).toBe(true);
     expect(store._blankPageUrl).toBeNull();
     expect(store.pageFlips).toEqual({});
@@ -17,7 +17,7 @@ test.describe("StateStore", () => {
     expect(store.pageTransforms).toEqual({});
     expect(store.pageNumberVisibility).toEqual({});
     expect(store.selectedPageIndex).toBeNull();
-    expect(store.layoutPresetId).toBe("layout-12");
+    expect(store.layoutPresetId).toBe("mini-8");
     expect(store.guideToggles).toEqual({
       fold: true,
       cut: true,
@@ -25,7 +25,8 @@ test.describe("StateStore", () => {
       numbers: true,
       arrows: false,
       safeArea: false,
-      margins: true
+      margins: true,
+      includeInExport: true
     });
     expect(store.printSettings).toEqual({
       duplex: true,
@@ -36,7 +37,7 @@ test.describe("StateStore", () => {
     expect(store.projectMeta.name).toBe("Untitled zine");
     expect(typeof store.projectMeta.createdAt).toBe("number");
     expect(typeof store.projectMeta.updatedAt).toBe("number");
-    expect(store.gridSize).toEqual({ rows: 3, cols: 4 });
+    expect(store.gridSize).toEqual({ rows: 2, cols: 4 });
     expect(store.uploadedFiles).toEqual([]);
     expect(store.totalPages).toBe(0);
     expect(store.fileQueue).toEqual([]);
@@ -78,21 +79,26 @@ test.describe("StateStore", () => {
   });
 
   test("getRequiredPageCapacity calculates correctly based on grid size and total pages", () => {
-    // Default 3x4 grid = 12 slots per sheet
-    expect(store.getRequiredPageCapacity()).toBe(12); // min 1 sheet for totalPages = 0
+    // Default 2x4 grid = 8 slots per sheet
+    expect(store.getRequiredPageCapacity()).toBe(8); // min 1 sheet for totalPages = 0
 
     store.totalPages = 0;
-    expect(store.getRequiredPageCapacity()).toBe(12);
+    expect(store.getRequiredPageCapacity()).toBe(8);
 
     store.totalPages = -5;
-    expect(store.getRequiredPageCapacity()).toBe(12);
+    expect(store.getRequiredPageCapacity()).toBe(8);
 
     store.totalPages = 5;
-    expect(store.getRequiredPageCapacity()).toBe(12);
+    expect(store.getRequiredPageCapacity()).toBe(8);
 
-    store.totalPages = 12;
-    expect(store.getRequiredPageCapacity()).toBe(12);
+    store.totalPages = 8;
+    expect(store.getRequiredPageCapacity()).toBe(8);
 
+    store.totalPages = 9;
+    expect(store.getRequiredPageCapacity()).toBe(16); // needs 2 sheets
+
+    // Change grid size to 3x4 = 12 slots per sheet
+    store.gridSize = { rows: 3, cols: 4 };
     store.totalPages = 13;
     expect(store.getRequiredPageCapacity()).toBe(24); // needs 2 sheets
 
@@ -119,7 +125,7 @@ test.describe("StateStore", () => {
   });
 
   test("isMiniZineLayout identifies 2x4 grid", () => {
-    expect(store.isMiniZineLayout()).toBe(false); // Default is 3x4
+    expect(store.isMiniZineLayout()).toBe(true); // Default is 2x4
 
     store.gridSize = { rows: 2, cols: 4 };
     expect(store.isMiniZineLayout()).toBe(true);
@@ -161,9 +167,10 @@ test.describe("StateStore", () => {
     expect(store.orientation).toBe("landscape"); // unchanged
     expect(store.projectMeta.updatedAt).toBeGreaterThanOrEqual(initialUpdatedAt);
 
+    // Orientation is locked to landscape for mini-zine imposition
     store.updatePaperSettings({ orientation: "portrait" });
     expect(store.paperSize).toBe("a4"); // unchanged
-    expect(store.orientation).toBe("portrait");
+    expect(store.orientation).toBe("landscape");
 
     store.updatePaperSettings({ paperSize: "legal", orientation: "landscape" });
     expect(store.paperSize).toBe("legal");
@@ -261,10 +268,10 @@ test.describe("StateStore", () => {
     });
     expect(store.projectMeta.updatedAt).toBeGreaterThanOrEqual(initialUpdatedAt);
 
-    // Subsequent patch merges into existing transform
+    // Subsequent patch merges into existing transform (rotation comes from getPageRotation)
     store.setPageTransform(0, { zoom: 1.5, pan: { x: 10, y: 20 } });
     expect(store.pageTransforms[0]).toEqual({
-      rotation: 90,
+      rotation: 0,
       fit: "fit",
       crop: null,
       pan: { x: 10, y: 20 },
@@ -301,7 +308,7 @@ test.describe("StateStore", () => {
       layoutPresetId: "mini-8",
       gridSize: { rows: 2, cols: 4 },
       pageFlips: { 0: true },
-      pageZooms: { 1: true },
+      pageZooms: { 0: false, 1: true },
       pageTransforms: {
         0: {
           rotation: 180,
@@ -311,6 +318,7 @@ test.describe("StateStore", () => {
           zoom: 1
         }
       },
+      pageTexts: {},
       pageNumberVisibility: { 0: false },
       selectedPageIndex: 3,
       guideToggles: {
@@ -320,7 +328,8 @@ test.describe("StateStore", () => {
         numbers: true,
         arrows: false,
         safeArea: false,
-        margins: true
+        margins: true,
+        includeInExport: true
       },
       printSettings: {
         duplex: true,
@@ -330,6 +339,7 @@ test.describe("StateStore", () => {
       },
       paperSize: "a4",
       orientation: "portrait",
+      paperColor: "#ffffff",
       margin: 10,
       projectMeta: store.projectMeta,
       pageCount: 8
@@ -364,10 +374,10 @@ test.describe("StateStore", () => {
     expect(newStore.gridSize).toEqual({ rows: 2, cols: 2 });
     expect(newStore.selectedPageIndex).toBe(2);
     expect(newStore.paperSize).toBe("a3");
-    expect(newStore.orientation).toBe("portrait");
+    expect(newStore.orientation).toBe("landscape");
     expect(newStore.margin).toBe(12);
     expect(newStore.pageFlips).toEqual({ 0: true, 2: false });
-    expect(newStore.pageZooms).toEqual({ 1: true });
+    expect(newStore.pageZooms).toEqual({ 1: true, 2: false });
     expect(newStore.pageTransforms[2]).toEqual({
       rotation: 90,
       fit: "fit",
@@ -416,7 +426,8 @@ test.describe("StateStore", () => {
       numbers: true,
       arrows: false,
       safeArea: false,
-      margins: true
+      margins: true,
+      includeInExport: true
     });
     expect(store.printSettings).toEqual({
       duplex: true,
@@ -425,7 +436,7 @@ test.describe("StateStore", () => {
       trim: 0
     });
     expect(store.paperSize).toBe("a3");
-    expect(store.orientation).toBe("portrait");
+    expect(store.orientation).toBe("landscape");
     expect(store.margin).toBe(15);
     expect(store.projectMeta.name).toBe("Restored Zine");
     expect(store.projectMeta.createdAt).toBe(12345);
@@ -437,8 +448,8 @@ test.describe("StateStore", () => {
 
     store.restoreProjectJSON({});
 
-    expect(store.layoutPresetId).toBe("layout-12"); // preserved default
-    expect(store.gridSize).toEqual({ rows: 3, cols: 4 });
+    expect(store.layoutPresetId).toBe("mini-8"); // preserved default
+    expect(store.gridSize).toEqual({ rows: 2, cols: 4 });
     expect(store.selectedPageIndex).toBeNull();
     expect(store.paperSize).toBe("letter");
     expect(store.orientation).toBe("landscape");

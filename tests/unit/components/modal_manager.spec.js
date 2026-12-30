@@ -90,21 +90,29 @@ test.describe('ModalManager', () => {
     expect(elements.progressContainer.classList.contains('hidden')).toBe(true);
   });
 
-  test('toggle3DModal toggles hidden class on fold cards', () => {
-    const manager = new ModalManager(elements, {});
-    const viewer = document.getElementById('card-fold-viewer');
-    const booklet = document.getElementById('card-fold-booklet');
-    const guide = document.getElementById('card-fold-guide');
+  test('toggle3DModal toggles hidden class on 3D modal and updates active button state', () => {
+    const modal = document.createElement('div');
+    modal.id = 'zine-3d-modal';
+    modal.classList.add('hidden');
+    document.body.appendChild(modal);
+
+    const view3dBtn = document.createElement('button');
+    view3dBtn.id = 'view3dBtn';
+    document.body.appendChild(view3dBtn);
+
+    const manager = new ModalManager({ ...elements, zine3dModal: modal, view3dBtn }, {});
 
     manager.toggle3DModal(true);
-    expect(viewer.classList.contains('hidden')).toBe(false);
-    expect(booklet.classList.contains('hidden')).toBe(false);
-    expect(guide.classList.contains('hidden')).toBe(false);
+    expect(modal.classList.contains('hidden')).toBe(false);
+    expect(document.body.classList.contains('fold-modal-open')).toBe(true);
+    expect(view3dBtn.classList.contains('is-active')).toBe(true);
+    expect(view3dBtn.getAttribute('aria-pressed')).toBe('true');
 
     manager.toggle3DModal(false);
-    expect(viewer.classList.contains('hidden')).toBe(true);
-    expect(booklet.classList.contains('hidden')).toBe(true);
-    expect(guide.classList.contains('hidden')).toBe(true);
+    expect(modal.classList.contains('hidden')).toBe(true);
+    expect(document.body.classList.contains('fold-modal-open')).toBe(false);
+    expect(view3dBtn.classList.contains('is-active')).toBe(false);
+    expect(view3dBtn.getAttribute('aria-pressed')).toBe('false');
   });
 
   test('showZoomModal creates modal on first call and toggles visibility', () => {

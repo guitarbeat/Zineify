@@ -91,7 +91,6 @@ test.describe('Toast Component', () => {
     // Wait for the next frame for animation to apply
     await new Promise(resolve => setTimeout(resolve, 10));
     expect(toastElement.classList.contains('toast-visible')).toBe(true);
-    expect(toastElement.style.transform).toContain('translateX(0)');
   });
 
   test('should show an error toast with alert role', () => {
@@ -270,14 +269,14 @@ test.describe('Toast Component', () => {
     global.document = savedDocument;
   });
 
-  test('should default to 5000ms duration when duration is omitted in show()', async () => {
+  test('should default to 3500ms duration when duration is omitted in show()', async () => {
     const { toast } = toastModule;
     let timeoutCb;
     let timeoutDelay;
 
     const originalSetTimeout = global.setTimeout;
     global.setTimeout = (cb, delay) => {
-      if (delay === 5000) {
+      if (delay === 3500) {
         timeoutCb = cb;
         timeoutDelay = delay;
       }
@@ -286,7 +285,7 @@ test.describe('Toast Component', () => {
 
     try {
       toast.show('info', 'Default Duration Test');
-      expect(timeoutDelay).toBe(5000);
+      expect(timeoutDelay).toBe(3500);
       expect(typeof timeoutCb).toBe('function');
     } finally {
       global.setTimeout = originalSetTimeout;
@@ -319,23 +318,6 @@ test.describe('Toast Component', () => {
     expect(closeBtn.textContent).toBe('×');
   });
 
-  test('should apply random rotation transform between -2 and 2 degrees on animateIn', async () => {
-    const { toast } = toastModule;
-
-    const originalGetRandomValues = crypto.getRandomValues;
-    try {
-      crypto.getRandomValues = (array) => {
-        array[0] = Math.floor(0.75 * 4294967296);
-        return array;
-      }; // rotation = 0.75 * 4 - 2 = 1 deg
-      const toastElement = toast.show('info', 'Rotation Test');
-
-      await new Promise(resolve => setTimeout(resolve, 10));
-      expect(toastElement.style.transform).toContain('rotate(1deg)');
-    } finally {
-      crypto.getRandomValues = originalGetRandomValues;
-    }
-  });
 
   test('should safely handle multiple rapid calls to remove() on the same toast element', async () => {
     const { toast } = toastModule;

@@ -22,12 +22,19 @@ test.describe('Zine3DViewer Unit Tests', () => {
 
     dummyCanvasContext = {
       fillRect: () => {},
+      clearRect: () => {},
       createRadialGradient: () => ({ addColorStop: () => {} }),
       save: () => {},
       restore: () => {},
       translate: () => {},
       rotate: () => {},
       beginPath: () => {},
+      closePath: () => {},
+      moveTo: () => {},
+      lineTo: () => {},
+      arc: () => {},
+      quadraticCurveTo: () => {},
+      setLineDash: () => {},
       roundRect: () => {},
       fill: () => {},
       stroke: () => {},
@@ -190,7 +197,7 @@ test.describe('Zine3DViewer Unit Tests', () => {
     expect(viewer.pages.length).toBe(8);
     expect(viewer.stacks.length).toBe(4);
     expect(viewer.seams.length).toBe(8);
-    expect(viewer.guides.length).toBe(6);
+    expect(viewer.guides.length).toBe(7);
 
     viewer.setFoldProgress(0);
     expect(viewer.currentFoldProgress).toBe(0);
@@ -212,34 +219,24 @@ test.describe('Zine3DViewer Unit Tests', () => {
 
     Zine3DViewer.prototype._initRenderer = origInitRenderer;
   });
-  test("_initRenderer error handling triggers fallback mode and returns false", async ({ page }) => {
-    const result = await page.evaluate(() => {
-      const container = document.getElementById("container");
+  test("_initRenderer error handling triggers fallback mode and returns false", () => {
+    const origGetContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, options) {
+      if (typeof type === "string" && type.includes("webgl")) {
+        throw new Error("Simulated WebGLRenderer instantiation error");
+      }
+      return origGetContext.call(this, type, options);
+    };
 
-      const origGetContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function(type, options) {
-        if (type.includes("webgl")) {
-          throw new Error("Simulated WebGLRenderer instantiation error");
-        }
-        return origGetContext.call(this, type, options);
-      };
-
-      const viewer = new window.Zine3DViewer(container);
-
-      const res = {
-        isFallbackMode: viewer.isFallbackMode,
-        hasFallbackCanvas: !!viewer.fallbackCanvas,
-        hasRenderer: !!viewer.renderer
-      };
-
-      HTMLCanvasElement.prototype.getContext = origGetContext;
+    try {
+      const viewer = new Zine3DViewer(container);
+      expect(viewer.isFallbackMode).toBe(true);
+      expect(!!viewer.fallbackCanvas).toBe(true);
+      expect(!!viewer.renderer).toBe(false);
       viewer.destroy();
-      return res;
-    });
-
-    expect(result.isFallbackMode).toBe(true);
-    expect(result.hasFallbackCanvas).toBe(true);
-    expect(result.hasRenderer).toBe(false);
+    } finally {
+      HTMLCanvasElement.prototype.getContext = origGetContext;
+    }
   });
 
 });

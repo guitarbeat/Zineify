@@ -17,7 +17,6 @@ test.describe('PWA install setup', () => {
     expect(manifest.display).toBe('standalone');
     expect(manifest.icons?.length).toBeGreaterThan(0);
 
-    await expect(page.locator('pwa-install')).toHaveCount(1);
-    await expect(page.locator('#pwa-install-trigger')).toHaveCount(1);
+    await expect(page.locator('zineify-install-banner')).toHaveCount(1);
   });
 });

@@ -67,7 +67,7 @@ class Toast {
     contentDiv.appendChild(messageDiv);
 
     const closeBtn = document.createElement('button');
-    closeBtn.className = 'toast-close w-6 h-6 ml-2 flex items-center justify-center focus:outline-none';
+    closeBtn.className = 'toast-close w-6 h-6 ml-2 flex items-center justify-center';
     closeBtn.setAttribute('aria-label', 'Close notification');
     closeBtn.setAttribute('title', 'Close notification');
     closeBtn.textContent = '×';

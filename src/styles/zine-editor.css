@@ -932,8 +932,12 @@ body.print-preview-open {
   flex: 1;
   overflow: auto;
   display: flex;
+  /* "safe" falls back to start alignment when the zoomed sheet is larger than
+     the viewport, so its top and left edges stay reachable by scrolling. */
   align-items: center;
   justify-content: center;
+  align-items: safe center;
+  justify-content: safe center;
   padding: 2rem;
   background: #525659; /* Traditional Acrobat / browser PDF print canvas neutral gray */
 }
@@ -951,6 +955,7 @@ body.print-preview-open {
 }
 
 .print-preview-sheet-frame {
+  flex-shrink: 0;
   background: #ffffff;
   color: #111827;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
@@ -1000,6 +1005,42 @@ body.print-preview-open {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .print-preview-overlay {
+    padding: 0.5rem;
+  }
+
+  .print-preview-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .print-preview-header > * {
+    min-width: 0;
+  }
+
+  .print-preview-controls-bar {
+    margin-left: auto;
+  }
+
+  .print-preview-viewport {
+    padding: 0.75rem;
+  }
+
+  .print-preview-footer {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .print-preview-footer-actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 }
 
 /* ── Paper Color in Smart Sheet Config ───────────── */

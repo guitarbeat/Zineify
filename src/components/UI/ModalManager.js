@@ -117,7 +117,7 @@ export class ModalManager {
       title.textContent = 'Page Preview';
 
       const closeBtn = document.createElement('button');
-      closeBtn.className = 'close-modal w-8 h-8 flex items-center justify-center transition-colors focus:outline-none';
+      closeBtn.className = 'close-modal w-8 h-8 flex items-center justify-center transition-colors';
       closeBtn.style.backgroundColor = 'var(--cutout-btn-bg)';
       closeBtn.style.color = 'var(--cutout-btn-ink)';
       closeBtn.style.border = '1.5px solid var(--cutout-btn-border)';

@@ -155,9 +155,12 @@ export class PrintPreviewModal {
     if (!this.stageEl) { return; }
     const paperColor = this.state?.paperColor || '#ffffff';
     // Clean and mount the raw imposition sheet HTML
+    // Page images are same-origin blob: URLs created by the app; DOMPurify's default
+    // URI allowlist drops them, which left every preview page blank.
     const sanitized = DOMPurify.sanitize(this.latestSheetHtml, {
       ADD_TAGS: ['style'],
-      WHOLE_DOCUMENT: false
+      WHOLE_DOCUMENT: false,
+      ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|blob):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i
     });
 
     this.stageEl.innerHTML = `
@@ -209,7 +212,21 @@ export class PrintPreviewModal {
   _applyScale(scale) {
     this.currentScale = scale;
     if (this.stageEl) {
-      this.stageEl.style.transform = `scale(${scale})`;
+      // Scale the sheet itself and size the stage to the scaled result, so the
+      // unscaled sheet width never overflows the viewport on narrow screens.
+      this.stageEl.style.transform = '';
+      const frame = this.stageEl.querySelector('.print-preview-sheet-frame');
+      if (frame) {
+        frame.style.transform = `scale(${scale})`;
+        frame.style.transformOrigin = 'center center';
+        const sheetPxW = this.latestDims.width * 3.7795;
+        const sheetPxH = this.latestDims.height * 3.7795;
+        this.stageEl.style.width = `${Math.ceil(sheetPxW * scale)}px`;
+        this.stageEl.style.height = `${Math.ceil(sheetPxH * scale)}px`;
+        this.stageEl.style.flex = '0 0 auto';
+      } else {
+        this.stageEl.style.transform = `scale(${scale})`;
+      }
     }
     if (this.zoomReadoutEl) {
       this.zoomReadoutEl.textContent = `${Math.round(scale * 100)}%`;

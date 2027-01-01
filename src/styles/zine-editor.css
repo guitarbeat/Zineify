@@ -2271,3 +2271,111 @@ body.print-preview-open {
   background: rgba(239, 68, 68, 0.15);
 }
 
+
+/* ── Follow-up: Artboard Editor top bar fits narrow phones ──
+   Below 768px the bar used to scroll sideways, hiding the page numbers.
+   Wrap it onto a tools row and a page-switcher row, with 44px touch targets. */
+@media (max-width: 767px) {
+  .spe-topbar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    justify-content: flex-start;
+    row-gap: 0.3rem;
+    column-gap: 0.35rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .spe-topbar-left {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .spe-topbar .spe-divider-v {
+    display: none;
+  }
+
+  .spe-topbar-left .spe-tool-group {
+    gap: 0;
+  }
+
+  .spe-back-btn,
+  .spe-tool-btn,
+  .spe-add-text-cta,
+  .spe-page-nav-btn,
+  .spe-page-pill {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .spe-page-switcher {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .spe-page-pills {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-width: 0;
+  }
+}
+
+/* ── Follow-up: visible keyboard focus inside editable text ── */
+.sticker-content:focus-visible,
+.spe-textbox-content:focus-visible {
+  outline: 2px solid var(--primary-vibrant, #e02424);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Very narrow phones: drop the Cover/Back suffix so all eight page
+   buttons fit in two rows. The full role stays in each button's label. */
+@media (max-width: 359px) {
+  .spe-pill-role {
+    display: none;
+  }
+
+  .spe-topbar {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+
+  .spe-topbar-left {
+    gap: 0.15rem;
+  }
+
+  .spe-topbar .spe-tool-group {
+    padding: 1px;
+  }
+}
+
+@media (max-width: 359px) {
+  .spe-page-pills {
+    gap: 1px;
+  }
+
+  .spe-page-switcher {
+    gap: 0.1rem;
+  }
+}
+
+/* Narrow screens: the "Click anywhere on the page artboard to place text"
+   hint is wider than the artboard and was clipped at both ends. */
+@media (max-width: 480px) {
+  .spe-tool-hint {
+    max-width: calc(100% - 1rem);
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    border-radius: 1rem;
+  }
+}

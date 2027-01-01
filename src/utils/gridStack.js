@@ -1,4 +1,7 @@
 import { GridStack } from '#gridStackImports';
+import { DEFAULT_VSPLIT_FRACTION, applyVSplitDefaultFraction } from './vsplitDefaults.js';
+
+applyVSplitDefaultFraction();
 
 const STORAGE_KEY_DESKTOP = 'zine-grid-fit-v10';
 const STORAGE_KEY_MOBILE = 'zine-grid-mobile-fit-v10';
@@ -32,8 +35,8 @@ export const MOBILE_DEFAULT_LAYOUT = [
 
 const vsplitState = {
   axis: 'vertical', // 'vertical' (Top Sheet / Bottom Controls) | 'horizontal' (Left Controls / Right Sheet)
-  fraction: 0.76,
-  lastExpandedFraction: 0.76,
+  fraction: DEFAULT_VSPLIT_FRACTION,
+  lastExpandedFraction: DEFAULT_VSPLIT_FRACTION,
   activeTab: 'upload',
   isPeeking: false
 };
@@ -171,7 +174,7 @@ export function setActiveControlTab(tabId) {
   });
 
   if (vsplitState.fraction >= 0.85) {
-    setVSplitFraction(vsplitState.lastExpandedFraction || 0.76, { animate: true });
+    setVSplitFraction(vsplitState.lastExpandedFraction || DEFAULT_VSPLIT_FRACTION, { animate: true });
   }
 
   saveVSplitState();
@@ -337,7 +340,7 @@ function initVSplitController() {
   grabberEl?.addEventListener('dblclick', (e) => {
     e.preventDefault();
     if (vsplitState.fraction >= 0.85 || vsplitState.fraction <= 0.15) {
-      setVSplitFraction(vsplitState.lastExpandedFraction || 0.68, { animate: true });
+      setVSplitFraction(vsplitState.lastExpandedFraction || DEFAULT_VSPLIT_FRACTION, { animate: true });
     } else {
       setVSplitFraction(0.92, { animate: true });
     }
@@ -354,7 +357,7 @@ function initVSplitController() {
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (vsplitState.fraction >= 0.85) {
-        setVSplitFraction(vsplitState.lastExpandedFraction || 0.68, { animate: true });
+        setVSplitFraction(vsplitState.lastExpandedFraction || DEFAULT_VSPLIT_FRACTION, { animate: true });
       } else {
         setVSplitFraction(0.92, { animate: true });
       }
@@ -369,7 +372,7 @@ function initVSplitController() {
       const val = detentBtn.dataset.vsplitDetent;
       if (val === 'min') {
         if (vsplitState.fraction >= 0.85) {
-          setVSplitFraction(vsplitState.lastExpandedFraction || 0.68, { animate: true });
+          setVSplitFraction(vsplitState.lastExpandedFraction || DEFAULT_VSPLIT_FRACTION, { animate: true });
         } else {
           setVSplitFraction(0.92, { animate: true });
         }
@@ -385,7 +388,7 @@ function initVSplitController() {
     const restoreBtn = e.target.closest('[data-vsplit-restore]');
     if (restoreBtn) {
       e.preventDefault();
-      setVSplitFraction(vsplitState.lastExpandedFraction || 0.68, { animate: true });
+      setVSplitFraction(vsplitState.lastExpandedFraction || DEFAULT_VSPLIT_FRACTION, { animate: true });
       return;
     }
 
@@ -504,8 +507,8 @@ export function toggleCardCollapse(cardId) {
 
 export function resetToDefaults() {
   vsplitState.axis = 'vertical';
-  vsplitState.fraction = 0.76;
-  vsplitState.lastExpandedFraction = 0.76;
+  vsplitState.fraction = DEFAULT_VSPLIT_FRACTION;
+  vsplitState.lastExpandedFraction = DEFAULT_VSPLIT_FRACTION;
   vsplitState.activeTab = 'upload';
   vsplitState.isPeeking = false;
   document.body.classList.remove('is-peeking-bg');

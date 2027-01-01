@@ -7,7 +7,7 @@ export const MINI_ZINE_STACKS = [
   { index: 3, x: 1.5, topPage: 2, bottomPage: 1, bookletDepth: 1.5 }
 ];
 
-const CONNECTIONS = [
+export const MINI_ZINE_CONNECTIONS = Object.freeze([
   { from: 5, to: 4, orientation: 'horizontal' },
   { from: 4, to: 3, orientation: 'horizontal' },
   { from: 3, to: 2, orientation: 'horizontal' },
@@ -16,7 +16,7 @@ const CONNECTIONS = [
   { from: 8, to: 1, orientation: 'horizontal' },
   { from: 5, to: 6, orientation: 'vertical' },
   { from: 2, to: 1, orientation: 'vertical' }
-];
+]);
 
 const TMP_VEC_A = new THREE.Vector3();
 const TMP_QUAT_A = new THREE.Quaternion();
@@ -237,7 +237,7 @@ function computePages(bottomStacks, topStacks, topFoldAngle, h) {
 }
 
 function computeSeamGaps(pages, w, h) {
-  return CONNECTIONS.map((connection) => {
+  return MINI_ZINE_CONNECTIONS.map((connection) => {
     const pageA = pages[connection.from];
     const pageB = pages[connection.to];
     const start = connection.orientation === 'horizontal'

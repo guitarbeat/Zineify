@@ -906,14 +906,16 @@ export class SinglePageEditor {
     for (let i = 0; i < 8; i++) {
       const isActive = i === this.pageIndex;
       const hasTexts = (this.stateData?.pageTexts?.[i]?.length || 0) > 0;
-      const shortLabel = i === 0 ? '1 Cover' : (i === 7 ? '8 Back' : String(i + 1));
+      const shortLabel = String(i + 1);
+      const roleSuffix = i === 0 ? ' Cover' : (i === 7 ? ' Back' : '');
       pillsHtml.push(`
         <button type="button"
           class="spe-page-pill ${isActive ? 'is-active' : ''} ${hasTexts ? 'has-text-layers' : ''}"
           data-spe-page-index="${i}"
           aria-pressed="${isActive}"
-          title="${PAGE_ROLE_NAMES[i]}">
-          <span>${shortLabel}</span>
+          title="${PAGE_ROLE_NAMES[i]}"
+          aria-label="${PAGE_ROLE_NAMES[i]}">
+          <span>${shortLabel}${roleSuffix ? '<span class="spe-pill-role">' + roleSuffix + '</span>' : ''}</span>
           ${hasTexts ? '<span class="spe-pill-dot" aria-hidden="true"></span>' : ''}
         </button>
       `);

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { MINI_ZINE_STACKS, computeMiniZineFoldState } from '../utils/miniZineFold.js';
+import { MINI_ZINE_STACKS, MINI_ZINE_CONNECTIONS, computeMiniZineFoldState } from '../utils/miniZineFold.js';
 import { normalizePreviewPage } from '../utils/previewHelpers.js';
 
 function detectSoftwareGl() {
@@ -86,16 +86,7 @@ export class Zine3DViewer {
       7: { stackIndex: 1, isTop: false },
       8: { stackIndex: 2, isTop: false } // Back cover
     };
-    this.connectionDefinitions = [
-      { from: 5, to: 4, orientation: 'horizontal' },
-      { from: 4, to: 3, orientation: 'horizontal' },
-      { from: 3, to: 2, orientation: 'horizontal' },
-      { from: 6, to: 7, orientation: 'horizontal' },
-      { from: 7, to: 8, orientation: 'horizontal' },
-      { from: 8, to: 1, orientation: 'horizontal' },
-      { from: 5, to: 6, orientation: 'vertical' },
-      { from: 2, to: 1, orientation: 'vertical' }
-    ];
+    this.connectionDefinitions = MINI_ZINE_CONNECTIONS;
     this.guideDefinitions = [
       { type: 'fold', orientation: 'vertical', x: -this.w, y: 0, length: this.h * 2 },
       { type: 'fold', orientation: 'vertical', x: 0, y: 0, length: this.h * 2 },

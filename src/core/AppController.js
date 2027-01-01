@@ -13,6 +13,7 @@ import { BookletPreview } from '../components/BookletPreview.js';
 import { PrintPreviewModal } from '../components/PrintPreviewModal.js';
 import { SinglePageEditor } from '../components/SinglePageEditor.js';
 import { getFontCssFamily } from '../utils/fonts.js';
+import { showPressStamp } from '../components/UI/PressStamp.js';
 
 export class AppController {
   constructor() {
@@ -1755,6 +1756,7 @@ export class AppController {
       this.state.markExported();
       this.updateWorkspaceUi();
       toast.success('PDF ready', 'Download to print or share your zine');
+      showPressStamp();
     } catch (error) {
       toast.error('Export Failed', error.message);
     } finally {

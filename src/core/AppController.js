@@ -47,10 +47,14 @@ export class AppController {
     try {
       await this.pdfProcessor.initialize();
       this.setupEventListeners();
-      if (this.persistence && typeof indexedDB !== 'undefined' && this.persistence.hasSavedSession()) {
-        const restoredOk = await this.tryRestoreSession();
-        if (restoredOk) {
-          this.ui.setStatus('Restored saved session', 'info');
+      if (this.persistence && this.persistence.hasSavedSession()) {
+        if (typeof indexedDB === 'undefined') {
+          this.warnSessionNotRestored();
+        } else {
+          const restoredOk = await this.tryRestoreSession();
+          if (restoredOk) {
+            this.ui.setStatus('Restored saved session', 'info');
+          }
         }
       }
       this.ui.syncPaperSettings({
@@ -67,6 +71,11 @@ export class AppController {
     }
   }
 
+  warnSessionNotRestored() {
+    // Pages may be missing entirely or only partly restored, so don't claim the workspace is empty.
+    toast.warning('Saved Session Not Restored', 'Your last session could not be fully restored. Check the pages, or upload your files again.');
+  }
+
   async tryRestoreSession() {
     if (!this.persistence || typeof indexedDB !== 'undefined' === false) {
       return false;
@@ -78,6 +87,7 @@ export class AppController {
       this._isRestoringSession = true;
       const restored = await this.persistence.restore(this.pdfProcessor);
       if (!restored || !Array.isArray(restored.allPageImages) || !restored.allPageImages.some(Boolean)) {
+        this.warnSessionNotRestored();
         return false;
       }
 
@@ -121,7 +131,7 @@ export class AppController {
       await this.fillBlankSlots();
       return true;
     } catch {
-      toast.warning('Saved Session Not Restored', 'Your last session could not be loaded, so Zine-ify started empty. Upload your files again to continue.');
+      this.warnSessionNotRestored();
       return false;
     } finally {
       this._isRestoringSession = false;

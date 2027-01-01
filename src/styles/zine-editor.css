@@ -968,8 +968,10 @@ body.print-preview-open {
   flex: 1;
   overflow: auto;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  /* "safe" falls back to start alignment when the zoomed sheet is larger than
+     the viewport, so its top and left edges stay reachable by scrolling. */
+  align-items: safe center;
+  justify-content: safe center;
   padding: 2rem;
   background: #525659; /* Traditional Acrobat / browser PDF print canvas neutral gray */
 }

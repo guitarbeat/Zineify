@@ -134,13 +134,34 @@ export class PrintPreviewModal {
     }
 
     if (this.specReadoutEl) {
-      this.specReadoutEl.innerHTML = `
-        <span class="preview-spec"><strong>Size:</strong> <span class="preview-spec-value"><span>${dims.width.toFixed(1)} × ${dims.height.toFixed(1)} mm</span> <span>(${widthIn} × ${heightIn} in)</span></span></span>
-        <span class="preview-spec-divider" aria-hidden="true">•</span>
-        <span class="preview-spec"><strong>Margin:</strong> <span class="preview-spec-value">${marginMm} mm</span></span>
-        <span class="preview-spec-divider" aria-hidden="true">•</span>
-        <span class="preview-spec"><strong>Print Imposition:</strong> <span class="preview-spec-value">8-Page Mini Zine</span></span>
-      `;
+      const makeEl = (tag, className, text) => {
+        const el = document.createElement(tag);
+        if (className) { el.className = className; }
+        if (text !== undefined) { el.textContent = String(text); }
+        return el;
+      };
+      const size = makeEl('span', 'preview-spec-value');
+      size.append(
+        makeEl('span', '', dims.width.toFixed(1) + ' × ' + dims.height.toFixed(1) + ' mm'),
+        document.createTextNode(' '),
+        makeEl('span', '', '(' + widthIn + ' × ' + heightIn + ' in)')
+      );
+      const specs = [
+        ['Size:', size],
+        ['Margin:', makeEl('span', 'preview-spec-value', marginMm + ' mm')],
+        ['Print Imposition:', makeEl('span', 'preview-spec-value', '8-Page Mini Zine')]
+      ];
+      this.specReadoutEl.replaceChildren();
+      specs.forEach(([label, value], index) => {
+        if (index > 0) {
+          const divider = makeEl('span', 'preview-spec-divider', '•');
+          divider.setAttribute('aria-hidden', 'true');
+          this.specReadoutEl.append(document.createTextNode(' '), divider, document.createTextNode(' '));
+        }
+        const spec = makeEl('span', 'preview-spec');
+        spec.append(makeEl('strong', '', label), document.createTextNode(' '), value);
+        this.specReadoutEl.append(spec);
+      });
     }
 
   }

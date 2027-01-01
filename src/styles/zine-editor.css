@@ -2493,10 +2493,6 @@ body.print-preview-open {
   }
 }
 
-.preview-spec-value > span + span {
-  margin-left: 0.25em;
-}
-
 @media (max-width: 359px) {
   .print-preview-controls-bar {
     gap: 0.2rem;
@@ -2537,4 +2533,9 @@ body.print-preview-open {
     font-size: 0.68rem;
     padding: 0.1rem 0.4rem;
   }
+}
+
+/* Whitespace between child elements is ignored when the size value is a flex container. */
+.preview-spec-value > span + span {
+  margin-left: 0.25em;
 }

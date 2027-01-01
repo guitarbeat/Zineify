@@ -25,7 +25,7 @@ export function showPressStamp(doc = typeof document !== 'undefined' ? document 
   main.textContent = 'Ready to fold';
   const bottom = doc.createElement('span');
   bottom.className = 'press-stamp-line press-stamp-line--bottom';
-  bottom.textContent = 'One sheet \u00b7 Eight pages';
+  bottom.textContent = 'Small press \u00b7 Handmade';
   ring.append(top, main, bottom);
   stamp.appendChild(ring);
   doc.body.appendChild(stamp);

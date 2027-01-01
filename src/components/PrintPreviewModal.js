@@ -32,7 +32,6 @@ export class PrintPreviewModal {
     if (!this.modalEl) { return; }
     this.backdropEl = this.modalEl.querySelector('#print-preview-backdrop');
     this.closeBtn = this.modalEl.querySelector('#print-preview-close');
-    this.cancelBtn = this.modalEl.querySelector('#print-preview-cancel');
     this.confirmPrintBtn = this.modalEl.querySelector('#print-preview-confirm-print');
     this.downloadPdfBtn = this.modalEl.querySelector('#print-preview-download-pdf');
     this.viewportEl = this.modalEl.querySelector('#print-preview-viewport');
@@ -49,7 +48,6 @@ export class PrintPreviewModal {
 
   _attachEvents() {
     this.closeBtn?.addEventListener('click', () => this.close());
-    this.cancelBtn?.addEventListener('click', () => this.close());
     this.backdropEl?.addEventListener('click', () => this.close());
 
     this.confirmPrintBtn?.addEventListener('click', () => {
@@ -105,6 +103,7 @@ export class PrintPreviewModal {
 
     this._updatePaperReadout(state, dimensions);
     this._renderSheetContent();
+    this._updateMarksTag();
 
     this.setZoom('fit');
 
@@ -135,20 +134,58 @@ export class PrintPreviewModal {
     }
 
     if (this.specReadoutEl) {
-      this.specReadoutEl.innerHTML = `
-        <span><strong>Size:</strong> ${dims.width.toFixed(1)} × ${dims.height.toFixed(1)} mm (${widthIn} × ${heightIn} in)</span>
-        <span class="preview-spec-divider">•</span>
-        <span><strong>Margin:</strong> ${marginMm} mm</span>
-        <span class="preview-spec-divider">•</span>
-        <span><strong>Print Imposition:</strong> 8-Page Mini Zine</span>
-      `;
+      const makeEl = (tag, className, text) => {
+        const el = document.createElement(tag);
+        if (className) { el.className = className; }
+        if (text !== undefined) { el.textContent = String(text); }
+        return el;
+      };
+      const size = makeEl('span', 'preview-spec-value');
+      size.append(
+        makeEl('span', '', dims.width.toFixed(1) + ' × ' + dims.height.toFixed(1) + ' mm'),
+        document.createTextNode(' '),
+        makeEl('span', '', '(' + widthIn + ' × ' + heightIn + ' in)')
+      );
+      const specs = [
+        ['Size:', size],
+        ['Margin:', makeEl('span', 'preview-spec-value', marginMm + ' mm')],
+        ['Print Imposition:', makeEl('span', 'preview-spec-value', '8-Page Mini Zine')]
+      ];
+      this.specReadoutEl.replaceChildren();
+      specs.forEach(([label, value], index) => {
+        if (index > 0) {
+          const divider = makeEl('span', 'preview-spec-divider', '•');
+          divider.setAttribute('aria-hidden', 'true');
+          this.specReadoutEl.append(document.createTextNode(' '), divider, document.createTextNode(' '));
+        }
+        const spec = makeEl('span', 'preview-spec');
+        spec.append(makeEl('strong', '', label), document.createTextNode(' '), value);
+        this.specReadoutEl.append(spec);
+      });
     }
 
-    const marksEnabled = state?.guideToggles?.includeInExport !== false;
-    if (this.marksTagEl) {
-      this.marksTagEl.textContent = marksEnabled ? 'Registration & Cut Marks Active' : 'Clean Print (Marks Off)';
-      this.marksTagEl.classList.toggle('is-active', marksEnabled);
+  }
+
+  // The badge describes the marks actually rendered in the preview.
+  _updateMarksTag() {
+    if (!this.stageEl) { return; }
+    const marksEnabled = this.state?.guideToggles?.includeInExport !== false;
+    const overlays = Array.from(this.stageEl.querySelectorAll('.sheet-print-crop-overlay'));
+    if (!marksEnabled) {
+      overlays.forEach((overlay) => overlay.remove());
     }
+    if (!this.marksTagEl) { return; }
+    const cornersVisible = marksEnabled && overlays.some((overlay) => overlay.querySelector('.sheet-crop-tick'));
+    const foldVisible = Array.from(this.stageEl.querySelectorAll('.sheet > div > div')).some((cell) => cell.style.borderStyle === 'dashed' || cell.style.borderTopStyle === 'dashed');
+    const guidesVisible = marksEnabled && (foldVisible || Boolean(this.stageEl.querySelector('[data-print-guide]')));
+    let label = 'Clean Print (Marks Off)';
+    if (cornersVisible) {
+      label = 'Registration & Cut Marks Active';
+    } else if (guidesVisible) {
+      label = 'Cut & Fold Marks Active';
+    }
+    this.marksTagEl.textContent = label;
+    this.marksTagEl.classList.toggle('is-active', cornersVisible || guidesVisible);
   }
 
   _renderSheetContent() {
@@ -218,6 +255,7 @@ export class PrintPreviewModal {
       const frame = this.stageEl.querySelector('.print-preview-sheet-frame');
       if (frame) {
         frame.style.transform = `scale(${scale})`;
+        frame.style.setProperty('--print-preview-inverse-scale', String(1 / scale));
         frame.style.transformOrigin = 'center center';
         const sheetPxW = this.latestDims.width * 3.7795;
         const sheetPxH = this.latestDims.height * 3.7795;

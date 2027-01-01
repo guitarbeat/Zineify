@@ -443,6 +443,7 @@ export class ExportService {
     const guides = this.state.guideToggles || {};
     const allowMarks = guides.includeInExport !== false;
     const showFold = allowMarks && guides.bakeFoldGuides !== false && guides.fold !== false;
+    const showCrop = allowMarks && guides.bakeCropMarks !== false && guides.cropMarks !== false;
     const showCut = allowMarks && guides.bakeCutMarks !== false && guides.cut !== false && Boolean(template?.cutLines?.horizontal);
 
     const gridStyle = template?.gridAreas
@@ -511,10 +512,27 @@ export class ExportService {
       }
 
       const cutOverlayHtml = showCut
-        ? '<div style="position:absolute;top:50%;left:25%;width:50%;height:0;border-top:2pt dashed #e02424;z-index:10;pointer-events:none;"><span style="position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:#e02424;color:#fff;font:700 8pt sans-serif;padding:1pt 4pt;border-radius:999px;">✂</span></div>'
+        ? '<div data-print-guide="cut" style="position:absolute;top:50%;left:25%;width:50%;height:0;border-top:2pt dashed #e02424;z-index:10;pointer-events:none;"><span style="position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:#e02424;color:#fff;font:700 8pt sans-serif;padding:1pt 4pt;border-radius:999px;">✂</span></div>'
         : '';
 
-      sheets.push(`<div class="sheet" style="width:${dims.width}mm;height:${dims.height}mm;overflow:hidden;page-break-after:always;display:flex;align-items:center;justify-content:center;background:${paperColor};"><div style="${gridStyle}">${cells.join('')}${cutOverlayHtml}</div></div>`);
+      const cropInset = Math.max(12 / MM_TO_PX_300DPI, marginMm).toFixed(2);
+      const cropCorners = {
+        tl: 'top:' + cropInset + 'mm;left:' + cropInset + 'mm;border-top-width:2px;border-left-width:2px;',
+        tr: 'top:' + cropInset + 'mm;right:' + cropInset + 'mm;border-top-width:2px;border-right-width:2px;',
+        bl: 'bottom:' + cropInset + 'mm;left:' + cropInset + 'mm;border-bottom-width:2px;border-left-width:2px;',
+        br: 'bottom:' + cropInset + 'mm;right:' + cropInset + 'mm;border-bottom-width:2px;border-right-width:2px;'
+      };
+      const cropSize = (28 / MM_TO_PX_300DPI).toFixed(2);
+      const cropOverlayHtml = showCrop
+        ? '<div class="sheet-print-crop-overlay" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;z-index:22;">' +
+          Object.entries(cropCorners).map(([corner, pos]) =>
+            '<span class="sheet-crop-tick sheet-crop-tick--' + corner + '" style="position:absolute;box-sizing:border-box;width:' +
+            cropSize + 'mm;height:' + cropSize +
+            'mm;border-style:solid;border-width:0;border-color:rgba(15,15,15,0.78);opacity:1;' + pos + '"></span>'
+          ).join('') + '</div>'
+        : '';
+
+      sheets.push(`<div class="sheet" style="position:relative;width:${dims.width}mm;height:${dims.height}mm;overflow:hidden;page-break-after:always;display:flex;align-items:center;justify-content:center;background:${paperColor};"><div style="${gridStyle}">${cells.join('')}${cutOverlayHtml}</div>${cropOverlayHtml}</div>`);
     }
 
     return sheets.join('');

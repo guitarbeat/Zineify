@@ -197,6 +197,7 @@
                                             aria-label="Drop PDF or image files here, or press Enter to browse">
                                             <i data-lucide="upload" class="upload-icon" aria-hidden="true"></i>
                                             <span class="upload-title">Drop PDF or images</span>
+                                            <span class="playbill-corners playbill-corners--drop" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                                         </div>
                                         <div class="upload-quick-actions upload-quick-actions--three" role="group" aria-label="Quick page actions">
                                             <button id="browse-files-btn" type="button" class="quick-slot-action-btn" title="Choose PDF or image files">
@@ -386,7 +387,7 @@
 
                 <!-- Tab 2: Booklet Preview -->
                 <div class="fold-tab-pane hidden snap-card-body--fold-booklet" id="card-fold-booklet" data-fold-pane="booklet" role="tabpanel" aria-labelledby="fold-tab-booklet">
-                    <p class="simulation-helper">Flip through spreads to check page order and orientation.</p>
+                    <p class="simulation-helper booklet-playbill-note"><span class="booklet-playbill-kicker">Program notes</span> Flip through spreads to check page order and orientation.</p>
                     <div id="booklet-preview-container" class="fold-booklet-preview-container" aria-label="Booklet preview"></div>
                     <div class="grid grid-cols-2 gap-2.5">
                         <button id="booklet-prev-btn" class="action-button w-full py-2 px-3 flex items-center justify-center gap-1.5 text-xs" type="button">
@@ -464,9 +465,9 @@
                         <span class="material-symbols-outlined text-amber-500" aria-hidden="true">print</span>
                         <h2 id="print-preview-title" class="print-preview-title">Print Preview</h2>
                         <span id="print-preview-paper-badge" class="print-preview-paper-badge">Letter · Landscape</span>
-                        <span id="print-preview-marks-tag" class="print-preview-marks-tag">Marks Active</span>
+                        <span id="print-preview-marks-tag" class="print-preview-marks-tag">Marks Off</span>
                     </div>
-                    <p class="print-preview-subtitle">Exact 100% true-print imposition layout as it will feed through your printer.</p>
+                    <p class="print-preview-subtitle">Shows the sheet exactly as it will print.</p>
                 </div>
 
                 <div class="print-preview-controls-bar" role="toolbar" aria-label="Preview Zoom Controls">
@@ -492,7 +493,6 @@
             <div class="print-preview-footer">
                 <div id="print-preview-spec-readout" class="print-preview-spec-readout"></div>
                 <div class="print-preview-footer-actions">
-                    <button type="button" id="print-preview-cancel" class="action-button py-2 px-4">Close</button>
                     <button type="button" id="print-preview-download-pdf" class="action-button py-2 px-4" title="Download printable PDF">
                         <span class="material-symbols-outlined icon-compact mr-1" aria-hidden="true">download</span>
                         <span>Download PDF</span>
@@ -510,7 +510,10 @@
     <div id="progress-container"
         class="fixed inset-0 z-[100] flex flex-col items-center justify-center p-6 hidden bg-black/45"
         role="dialog" aria-modal="true" aria-label="Processing">
-        <div class="base-panel w-full max-w-sm text-center">
+        <div class="base-panel w-full max-w-sm text-center progress-playbill">
+            <span class="playbill-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="playbill-bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="playbill-kicker" aria-hidden="true">Small press <span class="playbill-kicker-dot">&#10022;</span> Handmade</p>
             <span class="material-symbols-outlined progress-icon text-3xl mb-3 block" aria-hidden="true">sync</span>
             <h3 id="progress-text" class="text-lg font-semibold mb-4" aria-live="polite" aria-atomic="true">Processing…</h3>
             <div class="progress-bar-container mb-3" id="progress-bar-wrap" role="progressbar" aria-label="Processing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">

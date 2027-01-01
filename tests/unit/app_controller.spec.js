@@ -73,7 +73,7 @@ test.describe('AppController', () => {
       await new Promise(resolve => setTimeout(resolve, 50));
 
       expect(toastErrorTitle).toBe('Initialization Failed');
-      expect(toastErrorMessage).toBe('An error occurred');
+      expect(toastErrorMessage).toBe('Zine-ify could not start. Reload the page to try again.');
       expect(controller).toBeDefined();
     } finally {
       PDFProcessor.prototype.initialize = originalInitialize;

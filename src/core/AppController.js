@@ -63,7 +63,7 @@ export class AppController {
         this.ui.setStatus('');
       }
     } catch (error) {
-      toast.error('Initialization Failed', error.message || 'An error occurred');
+      toast.error('Initialization Failed', error.message || 'Zine-ify could not start. Reload the page to try again.');
     }
   }
 
@@ -121,6 +121,7 @@ export class AppController {
       await this.fillBlankSlots();
       return true;
     } catch {
+      toast.warning('Saved Session Not Restored', 'Your last session could not be loaded, so Zine-ify started empty. Upload your files again to continue.');
       return false;
     } finally {
       this._isRestoringSession = false;

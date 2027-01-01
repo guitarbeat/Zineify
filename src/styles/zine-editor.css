@@ -821,6 +821,42 @@ body.print-preview-open {
   gap: 0.5rem;
 }
 
+@media (max-width: 640px) {
+  .print-preview-overlay {
+    padding: 0.5rem;
+  }
+
+  .print-preview-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .print-preview-header > * {
+    min-width: 0;
+  }
+
+  .print-preview-controls-bar {
+    margin-left: auto;
+  }
+
+  .print-preview-viewport {
+    padding: 0.75rem;
+  }
+
+  .print-preview-footer {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .print-preview-footer-actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
 .print-preview-zoom-group {
   display: inline-flex;
   border-radius: 6px;
@@ -951,6 +987,7 @@ body.print-preview-open {
 }
 
 .print-preview-sheet-frame {
+  flex-shrink: 0;
   background: #ffffff;
   color: #111827;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);

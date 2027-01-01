@@ -446,7 +446,7 @@ export class ExportService {
     const showCut = allowMarks && guides.bakeCutMarks !== false && guides.cut !== false && Boolean(template?.cutLines?.horizontal);
 
     const gridStyle = template?.gridAreas
-      ? `display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);grid-template-areas:${template.gridAreas.trim().split('\n').map((l) => l.trim()).join(' ')};width:${gridW}mm;height:${gridH}mm;position:relative;`
+      ? `display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);grid-template-areas:${template.gridAreas.trim().split('\n').map((l) => l.trim().replace(/"/g, "'")).join(' ')};width:${gridW}mm;height:${gridH}mm;position:relative;`
       : `display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);width:${gridW}mm;height:${gridH}mm;position:relative;`;
 
     const sheets = [];
@@ -546,7 +546,11 @@ export class ExportService {
   }
 
   async openPrintWindow(html) {
-    const cleanHtml = DOMPurify.sanitize(html, { WHOLE_DOCUMENT: true });
+    // Keep same-origin blob: image URLs (page images) that the default allowlist strips.
+    const cleanHtml = DOMPurify.sanitize(html, {
+      WHOLE_DOCUMENT: true,
+      ALLOWED_URI_REGEXP: /^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|blob):|[^a-z]|[a-z+.-]+(?:[^a-z+.\-:]|$))/i
+    });
     const win = window.open('', '_blank');
     if (win) {
       win.document.open();

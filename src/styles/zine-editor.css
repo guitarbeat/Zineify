@@ -2379,3 +2379,162 @@ body.print-preview-open {
     border-radius: 1rem;
   }
 }
+
+/* Print preview: keep corner marks legible when the sheet is scaled down to fit. */
+.print-preview-sheet-frame .sheet-print-crop-overlay .sheet-crop-tick {
+  box-sizing: border-box;
+  border-color: #0f0f0f !important;
+  opacity: 0.9 !important;
+  width: calc(14px * var(--print-preview-inverse-scale, 1)) !important;
+  height: calc(14px * var(--print-preview-inverse-scale, 1)) !important;
+}
+.print-preview-sheet-frame .sheet-print-crop-overlay .sheet-crop-tick--tl {
+  border-top-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+  border-left-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+}
+.print-preview-sheet-frame .sheet-print-crop-overlay .sheet-crop-tick--tr {
+  border-top-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+  border-right-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+}
+.print-preview-sheet-frame .sheet-print-crop-overlay .sheet-crop-tick--bl {
+  border-bottom-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+  border-left-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+}
+.print-preview-sheet-frame .sheet-print-crop-overlay .sheet-crop-tick--br {
+  border-bottom-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+  border-right-width: calc(2px * var(--print-preview-inverse-scale, 1)) !important;
+}
+
+.print-preview-marks-tag:not(.is-active),
+[data-theme="dark"] .print-preview-marks-tag:not(.is-active) {
+  background: rgba(107, 99, 87, 0.12);
+  color: #514a40;
+  border-color: rgba(107, 99, 87, 0.3);
+}
+[data-theme="dark"] .print-preview-marks-tag:not(.is-active) {
+  background: rgba(181, 173, 162, 0.14);
+  color: #d6cfc4;
+  border-color: rgba(181, 173, 162, 0.3);
+}
+
+@media (min-width: 641px) {
+  .print-preview-footer {
+    flex-wrap: wrap;
+  }
+  .print-preview-spec-readout {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+  }
+  .preview-spec {
+    white-space: nowrap;
+  }
+  .print-preview-footer-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .print-preview-close-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .print-preview-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem 0.6rem;
+  }
+  .print-preview-spec-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    width: 100%;
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+  .print-preview-spec-readout .preview-spec-divider {
+    display: none;
+  }
+  .print-preview-spec-readout .preview-spec {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    width: 100%;
+  }
+  .print-preview-spec-readout .preview-spec > strong {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .print-preview-spec-readout .preview-spec-value,
+  .print-preview-spec-readout .preview-spec-value > span {
+    white-space: nowrap;
+  }
+  .print-preview-footer-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 100%;
+    margin-left: 0;
+    gap: 0.5rem;
+  }
+  .print-preview-footer-actions .action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.4rem 0.5rem;
+    white-space: nowrap;
+  }
+}
+
+.preview-spec-value > span + span {
+  margin-left: 0.25em;
+}
+
+@media (max-width: 359px) {
+  .print-preview-controls-bar {
+    gap: 0.2rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .print-preview-controls-bar .preview-zoom-btn {
+    white-space: nowrap;
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
+  .print-preview-controls-bar .preview-zoom-step-btn {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+  .print-preview-controls-bar .preview-zoom-readout {
+    min-width: 2.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .print-preview-title-area {
+    width: 100%;
+  }
+  .print-preview-title-area > div:first-child {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.4rem;
+  }
+  .print-preview-title-area .print-preview-title {
+    flex: 1 1 0;
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+  .print-preview-title-area .print-preview-paper-badge,
+  .print-preview-title-area .print-preview-marks-tag {
+    max-width: 100%;
+    white-space: nowrap;
+    font-size: 0.68rem;
+    padding: 0.1rem 0.4rem;
+  }
+}

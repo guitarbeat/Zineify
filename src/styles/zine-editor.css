@@ -821,42 +821,6 @@ body.print-preview-open {
   gap: 0.5rem;
 }
 
-@media (max-width: 640px) {
-  .print-preview-overlay {
-    padding: 0.5rem;
-  }
-
-  .print-preview-header {
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0.6rem 0.75rem;
-  }
-
-  .print-preview-header > * {
-    min-width: 0;
-  }
-
-  .print-preview-controls-bar {
-    margin-left: auto;
-  }
-
-  .print-preview-viewport {
-    padding: 0.75rem;
-  }
-
-  .print-preview-footer {
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    padding: 0.6rem 0.75rem;
-  }
-
-  .print-preview-footer-actions {
-    margin-left: auto;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-}
-
 .print-preview-zoom-group {
   display: inline-flex;
   border-radius: 6px;
@@ -970,6 +934,8 @@ body.print-preview-open {
   display: flex;
   /* "safe" falls back to start alignment when the zoomed sheet is larger than
      the viewport, so its top and left edges stay reachable by scrolling. */
+  align-items: center;
+  justify-content: center;
   align-items: safe center;
   justify-content: safe center;
   padding: 2rem;
@@ -1039,6 +1005,42 @@ body.print-preview-open {
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .print-preview-overlay {
+    padding: 0.5rem;
+  }
+
+  .print-preview-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .print-preview-header > * {
+    min-width: 0;
+  }
+
+  .print-preview-controls-bar {
+    margin-left: auto;
+  }
+
+  .print-preview-viewport {
+    padding: 0.75rem;
+  }
+
+  .print-preview-footer {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .print-preview-footer-actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 }
 
 /* ── Paper Color in Smart Sheet Config ───────────── */

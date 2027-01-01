@@ -1141,3 +1141,26 @@
     display: none;
   }
 }
+
+/* Follow-up: on narrow phones the toast message ("Placed in page slot 8") was cut off.
+   Let the toast grow and wrap instead of clipping to one line. */
+@media (max-width: 480px) {
+  #toast-container.vsplit-toast-container .toast {
+    max-height: none;
+    white-space: normal;
+    border-radius: 1rem;
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  #toast-container.vsplit-toast-container .toast-content {
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+    row-gap: 0.1rem;
+  }
+
+  #toast-container.vsplit-toast-container .toast-message {
+    white-space: normal;
+  }
+}

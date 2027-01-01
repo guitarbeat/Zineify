@@ -58,7 +58,7 @@ html, body {
   }
 
   .workspace-two-panel.vsplit-workspace {
-    --vsplit-fraction: 0.68;
+    --vsplit-fraction: var(--vsplit-default-fraction, 0.76);
     position: relative;
     z-index: 2;
     display: flex;
@@ -85,7 +85,7 @@ html, body {
   }
 
   .vsplit-workspace[data-vsplit-axis="vertical"] .vsplit-pane--canvas {
-    flex: 0 0 calc(var(--vsplit-fraction, 0.68) * (100% - 2.9rem));
+    flex: 0 0 calc(var(--vsplit-fraction, var(--vsplit-default-fraction, 0.76)) * (100% - 2.9rem));
     width: 100%;
     min-height: 2.6rem;
     min-width: 0;
@@ -111,7 +111,7 @@ html, body {
 
   .vsplit-workspace[data-vsplit-axis="horizontal"] .vsplit-pane--controls {
     order: 1;
-    flex: 0 0 calc((1 - var(--vsplit-fraction, 0.68)) * (100% - 2.9rem));
+    flex: 0 0 calc((1 - var(--vsplit-fraction, var(--vsplit-default-fraction, 0.76))) * (100% - 2.9rem));
     min-width: 17.5rem;
     max-width: 65%;
     height: 100%;
